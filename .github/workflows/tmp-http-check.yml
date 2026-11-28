@@ -1,5 +1,5 @@
-# Temporary: one-off HTTP header check of the three sites (redirects, noindex
-# headers, ads.txt, Safe Browsing). Lives only on this branch; deleted after.
+# Temporary: one-off check of the ECL app's Google Play listing and search
+# ranking. Lives only on this branch; to be deleted.
 name: tmp-http-check
 on:
   push:
@@ -10,23 +10,39 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Status and redirects
+      - name: Play listing and search ranks
+        shell: python
         run: |
-          for u in http://maroc-concour.com/ https://maroc-concour.com/ "https://maroc-concour.com/concours/dgapr/?x=1" http://www.maroc-concour.com/ https://www.maroc-concour.com/ https://maroc-concour.com/ads.txt https://www.maroc-concour.com/ads.txt https://www.maroc-concour.com/ar/ http://ecl-alcpt-trainer.com/ https://ecl-alcpt-trainer.com/ https://www.ecl-alcpt-trainer.com/ https://ecl-alcpt-trainer.com/ads.txt http://cdl-testprep.com/ https://cdl-testprep.com/ https://www.cdl-testprep.com/ https://cdl-testprep.com/ads.txt; do
-            printf '%-55s ' "$u"; curl -sS -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url} [%{content_type}]\n' "$u" || echo FAILED
-          done
-      - name: Headers of key pages (look for X-Robots-Tag)
-        run: |
-          for u in https://www.maroc-concour.com/ https://www.maroc-concour.com/concours/dgapr/ https://www.maroc-concour.com/ar/concours/police-dgsn/ https://ecl-alcpt-trainer.com/ https://cdl-testprep.com/; do
-            echo "=== $u"; curl -sSI -m 20 "$u" | grep -iE '^(HTTP|x-robots|location|content-type|server|cf-mitigated|link)' || true
-          done
-      - name: AdSense tags in page heads
-        run: |
-          for u in https://www.maroc-concour.com/ https://www.maroc-concour.com/ar/concours/dgapr/ https://ecl-alcpt-trainer.com/ https://cdl-testprep.com/; do
-            echo "=== $u"; curl -sS -m 20 "$u" | grep -oE '<meta name="(google-adsense-account|robots)"[^>]*>|pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[a-z0-9-]+|<link rel="canonical"[^>]*>' | sort -u || true
-          done
-      - name: Google Safe Browsing (Transparency Report)
-        run: |
-          for d in maroc-concour.com www.maroc-concour.com ecl-alcpt-trainer.com cdl-testprep.com; do
-            echo "=== $d"; curl -sS -m 20 "https://transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site=$d" || true; echo
-          done
+          import re, html, urllib.request, urllib.parse, json
+          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept-Language': 'en'}
+          PKG = 'com.ecltrainer.english'
+          def get(url):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30)
+                  return r.status, r.read().decode('utf-8', 'ignore')
+              except urllib.error.HTTPError as e:
+                  return e.code, ''
+          def text(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
+          for gl in ['US', 'EG', 'MA', 'TN', 'DZ', 'JO', 'IQ', 'SA', 'CO']:
+              st, h = get(f'https://play.google.com/store/apps/details?id={PKG}&hl=en&gl={gl}')
+              canon = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+              title = re.search(r'<title[^>]*>(.*?)</title>', h, re.S)
+              print(f'== listing gl={gl}: HTTP {st} canonical={canon.group(1) if canon else None} title={text(title.group(1)) if title else None}')
+              if gl == 'US' and st == 200:
+                  for lab, pat in [('og:description', r'<meta property="og:description" content="([^"]*)"'), ('meta description', r'<meta name="description" content="([^"]*)"')]:
+                      m = re.search(pat, h); print(lab + ':', html.unescape(m.group(1)) if m else None)
+                  m = re.search(r'data-g-id="description"[^>]*>(.*?)</div>', h, re.S)
+                  print('ABOUT (first 900 chars):', text(m.group(1))[:900] if m else None)
+                  for lab, pat in [('updated', r'Updated on</div><div[^>]*>([^<]+)'), ('rating', r'aria-label="Rated ([^"]+)"'), ('downloads', r'>([0-9.,]+[KM]?\+)</div><div[^>]*>Downloads'), ('reviews', r'>([0-9.,]+[KM]? reviews)<')]:
+                      m = re.search(pat, h); print(lab + ':', m.group(1) if m else None)
+                  print('contains ads:', 'Contains ads' in h)
+          print()
+          queries = ['ECL', 'ECL test', 'ALCPT', 'ALCPT test', 'ECL English', 'ALCPT English test', 'English Comprehension Level', 'اختبار ECL']
+          for gl in ['EG', 'US', 'MA']:
+              for q in queries:
+                  st, h = get('https://play.google.com/store/search?' + urllib.parse.urlencode({'q': q, 'c': 'apps', 'hl': 'en', 'gl': gl}))
+                  ids = []
+                  for i in re.findall(r'/store/apps/details\?id=([A-Za-z0-9_.]+)', h):
+                      if i not in ids: ids.append(i)
+                  rank = ids.index(PKG) + 1 if PKG in ids else None
+                  print(f'search gl={gl} q={q!r}: HTTP {st}, rank={rank} of {len(ids)}; top5={ids[:5]}')
