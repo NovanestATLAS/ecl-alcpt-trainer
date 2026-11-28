@@ -1,0 +1,32 @@
+# Temporary: one-off HTTP header check of the three sites (redirects, noindex
+# headers, ads.txt, Safe Browsing). Lives only on this branch; deleted after.
+name: tmp-http-check
+on:
+  push:
+    branches: [claude/tmp-http-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Status and redirects
+        run: |
+          for u in http://maroc-concour.com/ https://maroc-concour.com/ "https://maroc-concour.com/concours/dgapr/?x=1" http://www.maroc-concour.com/ https://www.maroc-concour.com/ https://maroc-concour.com/ads.txt https://www.maroc-concour.com/ads.txt https://www.maroc-concour.com/ar/ http://ecl-alcpt-trainer.com/ https://ecl-alcpt-trainer.com/ https://www.ecl-alcpt-trainer.com/ https://ecl-alcpt-trainer.com/ads.txt http://cdl-testprep.com/ https://cdl-testprep.com/ https://www.cdl-testprep.com/ https://cdl-testprep.com/ads.txt; do
+            printf '%-55s ' "$u"; curl -sS -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url} [%{content_type}]\n' "$u" || echo FAILED
+          done
+      - name: Headers of key pages (look for X-Robots-Tag)
+        run: |
+          for u in https://www.maroc-concour.com/ https://www.maroc-concour.com/concours/dgapr/ https://www.maroc-concour.com/ar/concours/police-dgsn/ https://ecl-alcpt-trainer.com/ https://cdl-testprep.com/; do
+            echo "=== $u"; curl -sSI -m 20 "$u" | grep -iE '^(HTTP|x-robots|location|content-type|server|cf-mitigated|link)' || true
+          done
+      - name: AdSense tags in page heads
+        run: |
+          for u in https://www.maroc-concour.com/ https://www.maroc-concour.com/ar/concours/dgapr/ https://ecl-alcpt-trainer.com/ https://cdl-testprep.com/; do
+            echo "=== $u"; curl -sS -m 20 "$u" | grep -oE '<meta name="(google-adsense-account|robots)"[^>]*>|pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[a-z0-9-]+|<link rel="canonical"[^>]*>' | sort -u || true
+          done
+      - name: Google Safe Browsing (Transparency Report)
+        run: |
+          for d in maroc-concour.com www.maroc-concour.com ecl-alcpt-trainer.com cdl-testprep.com; do
+            echo "=== $d"; curl -sS -m 20 "https://transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site=$d" || true; echo
+          done
