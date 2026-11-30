@@ -321,19 +321,32 @@
 
   /* ------------------------------- the box -------------------------------- */
   var cards = [], uid = 0;
+  function langOpt(L) {
+    var o = doc.createElement('option');
+    o.value = L[0];
+    o.textContent = L[2] + ' — ' + L[3];
+    if (L[0] === lang) o.selected = true;
+    return o;
+  }
+  /* Only the chosen language until the list is opened (pointer, touch,
+     focus or key): the 85 language names are not part of every page's
+     text, which search engines would read as repeated boilerplate. */
   function options(sel) {
-    function opt(L) {
-      var o = doc.createElement('option');
-      o.value = L[0];
-      o.textContent = L[2] + ' — ' + L[3];
-      if (L[0] === lang) o.selected = true;
-      return o;
+    sel.appendChild(langOpt(find(lang) || LANGS[0]));
+    function full() {
+      if (sel.getAttribute('data-full')) return;
+      sel.setAttribute('data-full', '1');
+      sel.textContent = '';
+      var g1 = doc.createElement('optgroup'); g1.label = 'Common';
+      var g2 = doc.createElement('optgroup'); g2.label = 'All languages';
+      LANGS.slice(0, COMMON).forEach(function (L) { g1.appendChild(langOpt(L)); });
+      LANGS.slice(COMMON).forEach(function (L) { g2.appendChild(langOpt(L)); });
+      sel.appendChild(g1); sel.appendChild(g2);
+      sel.value = lang;
     }
-    var g1 = doc.createElement('optgroup'); g1.label = 'Common';
-    var g2 = doc.createElement('optgroup'); g2.label = 'All languages';
-    LANGS.slice(0, COMMON).forEach(function (L) { g1.appendChild(opt(L)); });
-    LANGS.slice(COMMON).forEach(function (L) { g2.appendChild(opt(L)); });
-    sel.appendChild(g1); sel.appendChild(g2);
+    ['pointerdown', 'mousedown', 'touchstart', 'focus', 'keydown'].forEach(function (ev) {
+      sel.addEventListener(ev, full, { passive: true });
+    });
   }
 
   function build(card) {
@@ -405,7 +418,10 @@
   function howText() { return finePointer ? 'hold the mouse over a word' : 'tap a word'; }
   function refreshCard(c) {
     var nm = name(lang);
-    if (c.sel.value !== lang) c.sel.value = lang;
+    if (c.sel.value !== lang) {
+      if (!c.sel.getAttribute('data-full')) { c.sel.textContent = ''; c.sel.appendChild(langOpt(find(lang) || LANGS[0])); }
+      c.sel.value = lang;
+    }
     c.gt.href = gtUrl(c.ta.value, lang);
     var dev = onDevice(lang), msg = '';
     if (dev && E.state === 'downloading') msg = 'Preparing English → ' + nm + ' in your browser… ' + E.pct + '%';

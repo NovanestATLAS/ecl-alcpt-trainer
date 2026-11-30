@@ -1106,7 +1106,7 @@ VIEWS.home = function () {
     big('idiom', 'star', 'Idioms &amp; Phrasal',
         'Idiomatic expressions and phrasal verbs', sectionData('idiom').length, sectionMastery('idiom')) +
     big('test', 'target', 'Tests',
-        'Module test, ECL and ALCPT timed exams', MODULE_TEST.length, sectionMastery('test')) +
+        'Module test, ECL and ALCPT timed exams', testsBadge(), sectionMastery('test')) +
     big('reference', 'layers', 'Reference Library',
         'Idioms and corrected drills',
         IDIOMS_LIB.length + DRILLS.reduce(function (a, d) { return a + d.items.length; }, 0)) +
@@ -1133,6 +1133,9 @@ function tile(onclick, icon, title, desc, badge, progress) {
     '</span>' +
     '<span class="tile-go">&rsaquo;</span></button>';
 }
+/* Tests tile: the number of full practice sets (80), as the pages say, not
+   the 64 questions of the module test */
+function testsBadge() { return formsOn() ? FORMS_N : MODULE_TEST.length; }
 function big(v, icon, t, d, badge, progress) {
   return tile("go('" + v + "')", icon, t, d, badge, progress);
 }
@@ -1203,7 +1206,7 @@ VIEWS.revise = function () {
     big2("go('vocab')", 'speech', 'Vocabulary', 'Vocabulary in context', sectionData('vocab').length) +
     big2("go('idiom')", 'star', 'Idioms &amp; Phrasal', 'Expressions and phrasal verbs', sectionData('idiom').length) +
     (LISTEN.length ? big2("go('listen')", 'headset', 'Listening', 'Statements, dialogs, conversations, talks', LISTEN.length) : '') +
-    big2("go('test')", 'target', 'Tests', 'Module test, ECL and ALCPT timed exams', MODULE_TEST.length) +
+    big2("go('test')", 'target', 'Tests', 'Module test, ECL and ALCPT timed exams', testsBadge()) +
     '</div>';
 
   if (tot) {
