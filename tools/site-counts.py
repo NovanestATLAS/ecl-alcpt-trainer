@@ -56,7 +56,7 @@ for q in bank('express_qcm'):
 # ---------------------------------------------------------------- rules
 NUM = r'(\d{1,3}(?:,\d{3})+|\d{2,4})'
 RULES = [
-    (rf'{NUM}(?=\s+(?:original\s+|explained\s+|multiple-choice\s+)*(?:ECL and ALCPT\s+|ECL\s+|ALCPT\s+)?(?:practice\s+)?questions\b)', 'total', lambda v: v >= 3000 and v != N['listen']),
+    (rf'{NUM}(?=\s+(?:original\s+|explained\s+|multiple-choice\s+)*(?:ECL\s+(?:and|&amp;|&)\s+ALCPT\s+|ECL\s+|ALCPT\s+)?(?:practice\s+)?questions\b)', 'total', lambda v: v >= 3000 and v != N['listen']),
     (rf'{NUM}(?=\s+grammar questions)', 'grammar', lambda v: v >= 500),
     (rf'{NUM}(?=\s+vocabulary questions)', 'vocab', lambda v: v >= 500),
     (rf'{NUM}(?=\s+phrasal verb questions)', 'phrasal_q', lambda v: v >= 100),
@@ -68,7 +68,38 @@ RULES = [
 
 CARDS = {'practice/?go=grammar': 'grammar', 'practice/?go=vocab': 'vocab', 'practice/?go=idiom': 'idioms_phrasal_q'}
 
+# French and Arabic pages: totals written "4 256" / "4 256" (fr) or "4,256" (ar);
+# a fix keeps the separator the page already uses.
+LOCAL_NUM = r'(\d{1,3}(?:[,   ]\d{3})+)'
+LOCAL_RULES = {
+    'fr': [(rf'{LOCAL_NUM}(?=\s+questions\b)', 'total'), (rf'{LOCAL_NUM}(?=\s+enregistrements\b)', 'listen')],
+    'ar': [(rf'{LOCAL_NUM}(?=\s*أسئلة)', 'total'), (rf'{LOCAL_NUM}(?=\s*تسجيل)', 'listen')],
+}
+
 problems = []
+
+
+def check_local(rel, text, lang, line_of):
+    for pattern, key in LOCAL_RULES[lang]:
+        def val_sep(m):
+            raw = m.group(1)
+            return int(re.sub(r'\D', '', raw)), re.sub(r'\d', '', raw)[:1] or ','
+
+        def wrong(val):
+            if key == 'total' and (val < 3000 or val == N['listen']):
+                return False
+            return val != N[key]
+
+        for m in re.finditer(pattern, text):
+            val, _ = val_sep(m)
+            if wrong(val):
+                problems.append(f'{rel}:{line_of(m.start())}: {m.group(1)} should be {fmt(N[key])} ({key})')
+        if FIX:
+            def repl(m):
+                val, sep = val_sep(m)
+                return fmt(N[key]).replace(',', sep) if wrong(val) else m.group(0)
+            text = re.sub(pattern, repl, text)
+    return text
 
 
 def check_file(path: Path):
@@ -78,6 +109,14 @@ def check_file(path: Path):
 
     def line_of(pos):
         return orig.count('\n', 0, pos) + 1
+
+    lang = rel.split('/', 1)[0]
+    if lang in LOCAL_RULES:
+        text = check_local(rel, text, lang, line_of)
+        if FIX and text != orig:
+            path.write_text(text, encoding='utf-8')
+            print('fixed', rel)
+        return
 
     # simple rules
     for pattern, key, guard in RULES:
@@ -139,7 +178,7 @@ def check_file(path: Path):
 
 
 FILES = [p for p in ROOT.glob('**/*.html')
-         if not any(part in {'assets', 'tg', 'fr', 'ar', '.git', 'node_modules'} for part in p.relative_to(ROOT).parts)]
+         if not any(part in {'assets', 'tg', '.git', 'node_modules'} for part in p.relative_to(ROOT).parts)]
 for p in sorted(FILES):
     check_file(p)
 
