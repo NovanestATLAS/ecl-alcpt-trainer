@@ -10,7 +10,7 @@
      . Themes, confort de lecture, export / import des donnees
    =========================================================================== */
 
-var APP_VERSION = '5.9.42';
+var APP_VERSION = '5.9.44';
 
 /* v5.9.26
      . Ecoute : 155 questions (js/listening-data.js), une voix d'homme et une
@@ -190,7 +190,7 @@ function adScreen(kind) {
 /* serie d'entrainement a l'ecoute (pas un examen) : regle propre dans ads.js */
 function listenRun() { return !!(S.pool && S.pool.length && S.pool[0] && S.pool[0].L && !S.exam && !S.sim); }
 function adAfterSeries() {
-  if (!window.Ads || rwRecent()) return;
+  if (!window.Ads) return;
   try { stopSpeak(); Ads.maybeInterstitial(listenRun() ? 'listen' : undefined); } catch (e) { }
 }
 /* Appele a chaque reponse d'un parcours d'entrainement. Sans cela, un
@@ -206,7 +206,7 @@ function adCountAnswer(n) {
   try { Ads.questionAnswered(n || 1); } catch (e) { }
 }
 function adDuringRun() {
-  if (!window.Ads || S.sim || S.exam || rwRecent()) return;
+  if (!window.Ads || S.sim || S.exam) return;
   /* questions encore a venir : une serie courte garde son annonce pour la
      fin (regle du temps d'utilisation, v5.9.27) */
   var left = Math.max(0, S.pool.length - S.idx - 1);
@@ -223,14 +223,23 @@ function adDuringRun() {
    au moins). Jamais en quittant une serie, une epreuve ou un examen.   */
 var AD_READING = { lesson: 'a lesson', pverbs: 'the phrasal verbs', vwords: 'the ECL words', wcards: 'the flashcards',
   library: 'the idioms library', drills: 'the corrected drills' };
+/* v5.9.44: choosing a topic in the Lessons menu is also a natural break
+   (js/ads.js lessonPoint: 2 min of use and 3 min since the last full-screen
+   ad at least). The ad opens over the lesson as it appears. */
+var AD_OPENING = { lesson: 'a lesson', pverbs: 'the phrasal verbs', vwords: 'the ECL words', library: 'the idioms library' };
 function adLeave(from, fromArg, to, toArg) {
-  if (!window.Ads || typeof Ads.pausePoint !== 'function' || rwRecent()) return;
+  if (!window.Ads) return;
+  if (from === 'lessons' && AD_OPENING[to] && typeof Ads.lessonPoint === 'function') {
+    try { Ads.lessonPoint(AD_OPENING[to]); } catch (e) { }
+    return;
+  }
+  if (typeof Ads.pausePoint !== 'function') return;
   if (!from || !AD_READING[from]) return;        // jamais depuis une serie, une epreuve, un examen
   if (from === to && fromArg === toArg) return;
   try { Ads.pausePoint(AD_READING[from]); } catch (e) { }
 }
 
-/* ===================== VIDEOS RECOMPENSEES (v5.9.38) ======================
+/* ================ VIDEOS RECOMPENSEES (v5.9.38, reduced in v5.9.43) =========
    Optional rewarded videos (AdMob), in the Android app only. js/ads.js must
    provide Ads.rewarded(placement, cb) and call cb exactly once with
    'earned' (video watched to the end), 'unavailable' (no connection, no
@@ -239,19 +248,16 @@ function adLeave(from, fromArg, to, toArg) {
    Ads.rewarded (the website, an older app) nothing is ever locked.
      . Full practice sets 11 to 80: one video opens the set for 24 hours
        (sets 1 to 10 stay free). Offered BEFORE the set, never during it.
-     . Listening practice: 10 free questions a day (one listening set), then
-       one video for 10 more. Offered between two questions, never between a question and
-       its answer; smart review and timed sets are not counted.
-     . Streak saver: after one missed day, one video keeps the streak.
-     . Mistake box: when nothing is due today, one video opens a round now.
+   That is the only place (v5.9.43, owner's decision: uninstalls rose after
+   v5.9.39). Listening is unlimited again; the daily listening allowance,
+   the streak saver and the extra mistake round are gone.
    Every video is the user's choice ("Not now" is always there).
    'unavailable': the reward is given anyway, so the app keeps working
-   offline as its description says. No full-screen ad for 4 minutes after a
-   video.                                                                  */
-var RW = { FREE_SETS: 10, SET_MS: 24 * 3600000, LISTEN_FREE: 10, LISTEN_MORE: 10, QUIET_MS: 4 * 60000,
-  last: 0, busy: false, ask: null };
+   offline as its description says. A video does not stop the interstitials
+   (v5.9.44, owner's decision): it only counts as the last full-screen ad,
+   so the usual gap between two ads applies after it (js/ads.js).          */
+var RW = { FREE_SETS: 10, SET_MS: 24 * 3600000, busy: false, ask: null };
 function rewardOn() { return !!(window.Ads && typeof Ads.rewarded === 'function'); }
-function rwRecent() { return !!RW.last && nowMs() - RW.last < RW.QUIET_MS; }
 function adReward(placement, grant, skipped) {
   if (RW.busy) return;
   var over = false;
@@ -259,8 +265,7 @@ function adReward(placement, grant, skipped) {
     if (over) return;
     over = true; RW.busy = false;
     if (r === 'skipped') { toast('Video closed before the end: nothing unlocked'); if (skipped) skipped(); return; }
-    if (r === 'earned') RW.last = nowMs();
-    else toast('No video available right now: unlocked anyway');
+    if (r !== 'earned') toast('No video available right now: unlocked anyway');
     grant();
   }
   if (!rewardOn()) { end('unavailable'); return; }
@@ -271,7 +276,6 @@ function adReward(placement, grant, skipped) {
 }
 /* the offer screen: watch a video, or not now */
 function rwAsk(o) {
-  if (S.view !== 'quiz' && S.view !== 'reward') RW.from = { v: S.view, a: S.viewArg };
   RW.ask = o; S.view = 'reward'; stopSpeak();
   root.innerHTML = L(bar(o.bar || 'Bonus', '', 'rwLater()') +
     '<div class="resumebox">' + ico(o.ico || 'zap', 'ri') + '<h3>' + esc(o.title) + '</h3>' +
@@ -293,12 +297,6 @@ function rwLater() {
   RW.ask = null;
   if (o && o.later) o.later(); else goTab('home');
 }
-/* back to the screen the offer came from */
-function rwBack() {
-  var f = RW.from;
-  if (f && VIEWS[f.v]) { S.view = f.v; S.viewArg = f.a; safeRender(VIEWS[f.v], f.a, f.v); window.scrollTo(0, 0); }
-  else goTab('home');
-}
 /* full practice sets 11 to 80 */
 function setLocked(f) {
   if (!rewardOn() || typeof f !== 'number' || f < RW.FREE_SETS) return false;
@@ -308,46 +306,6 @@ function setUnlock(f) {
   var u = LSget('rw_sets', {}), t = nowMs();
   Object.keys(u).forEach(function (k) { if (u[k] <= t) delete u[k]; });
   u[f] = t + RW.SET_MS; LSset('rw_sets', u);
-}
-/* listening practice: free questions per day */
-function rwListenLog() { var o = LSget('rw_listen', null); return (o && o.d === today()) ? o : { d: today(), used: 0, more: 0 }; }
-function listenLeft() { var o = rwListenLog(); return RW.LISTEN_FREE + o.more - o.used; }
-function listenCount() { var o = rwListenLog(); o.used++; LSset('rw_listen', o); }
-function listenGate() { return !!S.rwL && rewardOn() && listenLeft() <= 0; }
-function rwListenAsk(resume) {
-  if (S.view === 'quiz') saveRun();
-  rwAsk({ ico: 'headset', bar: 'Listening', place: 'listening', title: 'More listening today',
-    text: 'You have finished today\'s free listening set. Watch a short video for ' + RW.LISTEN_MORE +
-      ' more questions, or come back tomorrow. The full practice sets 1 to ' + RW.FREE_SETS + ' are free, with 50 listening questions each.',
-    grant: function () { var o = rwListenLog(); o.more += RW.LISTEN_MORE; LSset('rw_listen', o); S.view = 'quiz'; resume(); },
-    later: function () { goTab('home'); } });
-}
-/* streak saver */
-function streakSavable() {
-  if (!rewardOn() || LSget('streak_skip', '') === today()) return 0;
-  var s = LSget('streak', { last: '', n: 0 }), l = LSget('streak_lost', null);
-  if (s.last === dayKey(2) && (s.n || 0) >= 2) return s.n;          // nothing done yet today
-  if (l && l.d === today() && s.last === today()) return l.n;       // lost earlier today
-  return 0;
-}
-function rwStreak() {
-  var n = streakSavable(); if (!n) return;
-  rwAsk({ ico: 'flame', bar: 'Streak', place: 'streak', title: 'Keep your ' + n + '-day streak',
-    text: 'You missed yesterday. Watch a short video and your streak goes on.',
-    grant: function () {
-      var s = LSget('streak', { last: '', n: 0 }), l = LSget('streak_lost', null);
-      if (s.last === dayKey(2)) s.last = dayKey(1);
-      else if (l && l.d === today()) { s.n = (l.n || 0) + 1; s.last = today(); }
-      LSset('streak', s); LSdel('streak_lost');
-      toast('Streak saved'); goTab('home');
-    },
-    later: function () { LSset('streak_skip', today()); goTab('home'); } });
-}
-/* mistake box: the next mistakes, soonest first */
-function boxNext(n) {
-  var bx = box();
-  return Object.keys(bx).map(function (k) { return bx[k]; })
-    .sort(function (a, b) { return (a.due || 0) - (b.due || 0); }).slice(0, n);
 }
 /* --- Annonce plein ecran : silence complet (v5.9.20) ---------------------
    Sur un parcours long, l'annonce etait demandee au passage a la question
@@ -366,36 +324,110 @@ function adOpening() { AD_OPEN = true; stopSpeak(); }
 function adClosed() {
   if (!AD_OPEN) return;
   AD_OPEN = false;
-  if (EXAM_AD.hold) { EXAM_AD.hold = false; examAdResume(); return; }
+  if (EXAM_AD.hold) { examAdResume(); return; }
   autoResumeSoon();
   listenResumeSoon();
 }
-/* --- Annonce pendant un test ALCPT/ECL (application) ----------------------
-   La partie ecoute est longue : une annonce plein ecran apres les questions
-   15, 30 et 45, et une a la fin de la partie ecoute (apres la 50e, sur
-   l'ecran de passage a la lecture). Elle s'ouvre ENTRE deux questions : la
-   question suivante s'affiche en pause, sans minuterie, et ne commence (10 s
-   de lecture des choix, l'enregistrement, le temps de reponse) qu'a la
-   fermeture de l'annonce. Le chronometre de la lecture ne demarre qu'au
-   bouton « Start Part 2 ». Sans annonce chargee, le test continue aussitot. */
-var EXAM_AD_EVERY = 15;
-var EXAM_AD = { hold: false };
-/* v5.9.38: off. The Play description promises no ad during a timed test; the
-   optional video for sets 11 to 80 comes before the set instead. */
-var EXAM_ADS_ON = false;
-function examAdDue(done) {        // done = questions d'ecoute terminees
-  return !!(EXAM_ADS_ON && S.exam && done > 0 && (done % EXAM_AD_EVERY === 0 || done === S.exam.nL));
+/* --- Ad breaks in the full practice sets (v5.9.44, owner's decision) ----
+   Android app only (js/ads.js); the website has none. A set has 50
+   listening then 50 reading questions. Ad breaks after questions 15, 25,
+   40, 50, 65, 75 and 90 (every 15 then 10, in turn), and one before the
+   results, even in a set opened with a video.
+   . First a notice, "Ad break: the timer is paused" (2 s), so the ad never
+     comes by surprise. The test is paused during the notice and the ad: in
+     listening the next question waits (its 7 s, recording and answer time
+     start when the ad closes); in reading the 40-minute clock stops and
+     restarts where it was.
+   . Question 50 ends the listening part: the ad opens on the "Part 2:
+     Reading" screen, where no clock runs (no notice needed).
+   . Before the results: the notice, then the ad; the results are under it.
+   . Kept from js/ads.js (examReady): nothing in the first 2 minutes of a
+     launch or near the Google Play review window, never two full-screen
+     ads less than 1 minute apart, and no wait when no ad is loaded: the
+     test simply goes on.                                                 */
+var EXAM_AD_STEPS = [15, 10];
+var EXAM_AD_NOTICE_MS = 2000;
+var EXAM_AD = { hold: false, timer: null };
+var EXAM_ADS_ON = true;
+function examAdDue(done) {        // done = questions finished in the set
+  if (!EXAM_ADS_ON || !S.exam || !(done > 0) || done >= S.pool.length) return false;
+  for (var p = 0, k = 0; p < done; k++) p += EXAM_AD_STEPS[k % EXAM_AD_STEPS.length];
+  return p === done;
 }
+function examAdReady() {
+  return !!(window.Ads && typeof Ads.examReady === 'function' && typeof Ads.examBreak === 'function' && Ads.examReady());
+}
+/* end of the listening part, on the "Part 2" screen */
 function examAdBreak(done) {
   if (!window.Ads || typeof Ads.examBreak !== 'function') return false;
   try { Ads.examBreak(done === S.exam.nL ? 'end of listening' : 'after question ' + done); } catch (e) { }
   return AD_OPEN;                  // adOpening() est appele avant l'ouverture
 }
-function examAdResume() {
-  if (S.view !== 'quiz' || !S.exam || S.exam.part !== 'L' || !S.paused) return;
-  S.paused = false;
+/* the notice over the screen; the screen under it does not react */
+function examNotice(on, text) {
+  var el = document.getElementById('adBreak');
+  if (!on) { if (el) el.parentNode.removeChild(el); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'adBreak';
+    el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-live', 'assertive');
+    el.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
+      'padding:24px;background:rgba(10,18,32,.62)';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = '<div style="max-width:320px;width:100%;padding:22px 20px;border-radius:18px;text-align:center;' +
+    'background:var(--card,#fff);color:var(--ink,#14243D);border:1px solid var(--line,#D3DCE8);' +
+    'box-shadow:0 16px 40px rgba(0,0,0,.35)">' +
+    '<div style="font:700 20px/1.25 var(--display,inherit);margin-bottom:6px">' + ico('pause', 'inl') + ' Ad break</div>' +
+    '<div style="font-size:15px;line-height:1.45;color:var(--mut,#4A5568)">' + esc(text) + '</div></div>';
+}
+/* the test stands still (on) or goes on (off) */
+function examFreeze(on) {
+  var ex = S.exam; if (!ex) return;
+  if (on) {
+    if (ex.part === 'L') { S.paused = true; examStop(); stopSpeak(); }
+    else if (ex.part === 'R' && ex.endAt && !ex.adAt) ex.adAt = nowMs();
+  } else {
+    if (ex.adAt) { ex.endAt += nowMs() - ex.adAt; ex.adAt = 0; }
+    if (ex.part === 'L') S.paused = false;
+  }
   paintTimer();
-  examItemStart();
+}
+/* notice, then the ad; false when no ad can open now (the test goes on) */
+function examAdStart(what, text) {
+  if (!examAdReady()) return false;
+  EXAM_AD.hold = true;
+  examFreeze(true);
+  examNotice(true, text);
+  EXAM_AD.timer = setTimeout(function () {
+    EXAM_AD.timer = null;
+    if (!EXAM_AD.hold) return;
+    /* the app went to the background during the notice: no ad; listening
+       stays paused (Resume button), the reading clock goes on as usual */
+    if (document.hidden || (typeof APP_PAUSED !== 'undefined' && APP_PAUSED)) { examAdCancel(true); return; }
+    var p = null;
+    try { p = Ads.examBreak(what); } catch (e) { }
+    Promise.resolve(p).then(function (shown) { if (!shown && !AD_OPEN) examAdResume(); },
+                            function () { if (!AD_OPEN) examAdResume(); });
+  }, EXAM_AD_NOTICE_MS);
+  return true;
+}
+function examAdResume() {
+  if (!EXAM_AD.hold) return;
+  EXAM_AD.hold = false;
+  if (EXAM_AD.timer) { clearTimeout(EXAM_AD.timer); EXAM_AD.timer = null; }
+  examNotice(false);
+  if (S.view !== 'quiz' || !S.exam) return;          // results already under the ad
+  examFreeze(false);
+  if (S.exam.part === 'L') examItemStart();
+}
+/* leaving the test, or the app hidden during the notice */
+function examAdCancel(keepPaused) {
+  if (!EXAM_AD.hold || AD_OPEN) return;
+  EXAM_AD.hold = false;
+  if (EXAM_AD.timer) { clearTimeout(EXAM_AD.timer); EXAM_AD.timer = null; }
+  examNotice(false);
+  if (S.exam && S.exam.adAt) { S.exam.endAt += nowMs() - S.exam.adAt; S.exam.adAt = 0; }
+  if (keepPaused && S.exam && S.exam.part === 'L') { examStatus('Paused. Tap Resume to hear the recording again.'); paintTimer(); }
 }
 /* Question d'ecoute a l'ecran a la fermeture de l'annonce (v5.9.27) :
    son enregistrement n'a pas pu passer sous l'annonce ; en ecoute
@@ -847,7 +879,6 @@ function touchStreak() {
   var s = LSget('streak', { last: '', n: 0 }), t = today();
   if (s.last === t) return s;
   var y = dayKey(1);
-  if (s.last === dayKey(2) && (s.n || 0) >= 2) LSset('streak_lost', { d: t, n: s.n });   // video streak saver
   s.n = (s.last === y) ? (s.n || 0) + 1 : 1;
   s.last = t; LSset('streak', s); return s;
 }
@@ -1019,13 +1050,6 @@ VIEWS.home = function () {
       : 'Start your streak') + '</div>' +
     '</div></section>';
 
-  /* video streak saver (v5.9.38) */
-  var sv = streakSavable();
-  if (sv) {
-    h += '<button class="resume" onclick="rwStreak()">' +
-      '<span class="rt">' + ico('flame', 'inl') + ' Keep your ' + sv + '-day streak</span>' +
-      '<span class="rl">You missed yesterday: one short video saves it.</span></button>';
-  }
   /* Reprise d'une serie interrompue : passe avant tout le reste. */
   var r = anyRun();
   if (r) {
@@ -1082,7 +1106,7 @@ VIEWS.home = function () {
     big('idiom', 'star', 'Idioms &amp; Phrasal',
         'Idiomatic expressions and phrasal verbs', sectionData('idiom').length, sectionMastery('idiom')) +
     big('test', 'target', 'Tests',
-        'Module test, ECL and ALCPT timed exams', MODULE_TEST.length, sectionMastery('test')) +
+        'Module test, ECL and ALCPT timed exams', testsBadge(), sectionMastery('test')) +
     big('reference', 'layers', 'Reference Library',
         'Idioms and corrected drills',
         IDIOMS_LIB.length + DRILLS.reduce(function (a, d) { return a + d.items.length; }, 0)) +
@@ -1109,6 +1133,9 @@ function tile(onclick, icon, title, desc, badge, progress) {
     '</span>' +
     '<span class="tile-go">&rsaquo;</span></button>';
 }
+/* Tests tile: the number of full practice sets (80), as the pages say, not
+   the 64 questions of the module test */
+function testsBadge() { return formsOn() ? FORMS_N : MODULE_TEST.length; }
 function big(v, icon, t, d, badge, progress) {
   return tile("go('" + v + "')", icon, t, d, badge, progress);
 }
@@ -1179,7 +1206,7 @@ VIEWS.revise = function () {
     big2("go('vocab')", 'speech', 'Vocabulary', 'Vocabulary in context', sectionData('vocab').length) +
     big2("go('idiom')", 'star', 'Idioms &amp; Phrasal', 'Expressions and phrasal verbs', sectionData('idiom').length) +
     (LISTEN.length ? big2("go('listen')", 'headset', 'Listening', 'Statements, dialogs, conversations, talks', LISTEN.length) : '') +
-    big2("go('test')", 'target', 'Tests', 'Module test, ECL and ALCPT timed exams', MODULE_TEST.length) +
+    big2("go('test')", 'target', 'Tests', 'Module test, ECL and ALCPT timed exams', testsBadge()) +
     '</div>';
 
   if (tot) {
@@ -1441,17 +1468,10 @@ function quickMix() { launch(null, 'Mixed practice', makePool(allQuestions()).sl
 function startSmartReview() {
   var due = boxDue();
   if (!due.length) {
-    if (boxCount() && rewardOn()) {
-      rwAsk({ ico: 'revise', bar: 'Smart review', place: 'review', title: 'Nothing due today',
-        text: 'Your mistakes come back on their review days. Watch a short video to review the next ones now.',
-        grant: function () { S.reviewMode = true; S.rwReview = true; launch(null, 'Smart review', makePool(boxNext(30)), false); },
-        later: rwBack });
-      return;
-    }
     if (boxCount()) { toast('Nothing to review today. Come back tomorrow.'); return; }
     toast('No mistake recorded. Complete a set first.'); return;
   }
-  S.reviewMode = true; S.rwReview = true;
+  S.reviewMode = true;
   launch(null, 'Smart review', makePool(due).slice(0, 30), false);
 }
 function startFavouritetes() {
@@ -1515,13 +1535,10 @@ function launch(key, title, pool, sim, exam) {
   S.exam = exam || null; // examen chronometre ECL / ALCPT (v5.9.26)
   S.partScore = { L: 0, R: 0 };
   S.lrev = {};           // textes d'ecoute affiches avant la reponse
-  /* listening practice counted for the daily free questions (v5.9.38) */
-  S.rwL = !sim && !exam && !S.rwReview && !!(pool[0] && pool[0].L); S.rwReview = false;
   if (VIEWS[S.view]) NAV.push({ v: S.view, a: S.viewArg });
   S.view = 'quiz';
   adScreen(sim ? 'sim' : 'normal');
   if (!sim && pool[0] && pool[0].L) track('listening_start', { set: String(title || '').slice(0, 60) });
-  if (listenGate()) { rwListenAsk(function () { renderQ(); window.scrollTo(0, 0); }); return; }
   renderQ();
   window.scrollTo(0, 0);
 }
@@ -1771,9 +1788,10 @@ function examStartReading() {
   window.scrollTo(0, 0);
 }
 
-function clearTimer() { if (S.timerId) { clearInterval(S.timerId); S.timerId = null; } examStop(); }
+function clearTimer() { if (S.timerId) { clearInterval(S.timerId); S.timerId = null; } examStop(); examAdCancel(false); }
 function tick() {
   if (S.exam && S.exam.part === 'R' && S.exam.endAt) {
+    if (S.exam.adAt) return;       // ad break (v5.9.44): the clock stands still
     /* examen : l'horloge suit l'heure reelle (onglet en arriere-plan,
        telephone en veille : le temps passe comme dans la salle d'examen) */
     S.timeLeft = Math.max(0, Math.ceil((S.exam.endAt - nowMs()) / 1000));
@@ -2024,7 +2042,6 @@ function pick(i) {
   if (good) { S.score++; buzz(10); }
   else { S.wrongs.push(wrongOf(q, q.o[i])); buzz([18, 60, 18]); }
   adCountAnswer(1);
-  if (S.rwL && q.L && rewardOn()) listenCount();
   boxPromote(q.q, good, q.id);
   if (!good) boxAdd(q.q, [q.c].concat(q.o.filter(function (o) { return o !== q.c; })), 0, q.e, q);
   addAnswered(1);
@@ -2115,7 +2132,6 @@ function nextQ() {
   if (S.sim) { examStop(); simGrade(q); }
   stopSpeak();
   if (S.idx >= S.pool.length - 1) { finish(false); return; }
-  if (listenGate() && !(S.answers && S.answers[S.idx + 1])) { rwListenAsk(function () { nextQ(); }); return; }
   if (!reviewDuringRun()) adDuringRun();   // fenetre d'avis OU annonce, jamais les deux
   S.idx++;
   S.listenUsed = false;                                   // remise a zero par question
@@ -2125,12 +2141,12 @@ function nextQ() {
     if (examAdDue(S.exam.nL)) examAdBreak(S.exam.nL);    // fin de l'ecoute
     return;
   }
-  /* test ALCPT/ECL : annonce apres les questions d'ecoute 15, 30 et 45 ; la
-     question suivante attend, en pause, la fermeture de l'annonce */
-  if (S.exam && q.part === 'L' && examAdDue(S.idx) && examAdBreak(S.idx)) {
-    S.paused = true; EXAM_AD.hold = true;
-  }
+  /* full practice set: ad break after questions 15, 25, 40, 65, 75, 90
+     (v5.9.44); the question below waits, paused, for the ad to close */
+  var adBreak = !!(S.exam && examAdDue(S.idx) && examAdStart('after question ' + S.idx,
+    'The timer is paused. The test goes on after the ad.'));
   renderQ(); saveRun();
+  if (adBreak && S.exam && S.exam.part === 'L') examStatus('Paused for the ad break.');
   window.scrollTo(0, 0);
 }
 function finish(timeout) {
@@ -2174,6 +2190,7 @@ function finish(timeout) {
      comptees. Regles completes : module AVIS GOOGLE PLAY plus bas. */
   var why = reviewMoment(p);
   if (why) setTimeout(function () { askReview(why); }, REVIEW.delayMs);
+  else if (S.exam && EXAM_ADS_ON && examAdStart('before the results', 'Your result comes right after the ad.')) { }
   else setTimeout(adAfterSeries, 900);
 }
 function distract(w) {
@@ -3358,6 +3375,7 @@ document.addEventListener('deviceready', function () {
 
 document.addEventListener('backbutton', function (e) {
   e.preventDefault();
+  if (EXAM_AD.hold) return;                 // ad break notice or ad (v5.9.44)
   /* v5.9.28 : Retour ferme d'abord la fenetre de mise a jour (update.js) */
   if (window.AppUpdate && AppUpdate.dismiss && AppUpdate.dismiss()) return;
   /* v5.9.25 : Retour ferme d'abord la fenetre de traduction (tr.js) */

@@ -56,7 +56,7 @@ for q in bank('express_qcm'):
 # ---------------------------------------------------------------- rules
 NUM = r'(\d{1,3}(?:,\d{3})+|\d{2,4})'
 RULES = [
-    (rf'{NUM}(?=\s+(?:original\s+|explained\s+|multiple-choice\s+)*(?:ECL\s+(?:and|&amp;|&)\s+ALCPT\s+)?(?:practice\s+)?questions\b)', 'total', lambda v: v >= 3000 and v != N['listen']),
+    (rf'{NUM}(?=\s+(?:original\s+|explained\s+|multiple-choice\s+)*(?:ECL\s+(?:and|&amp;|&)\s+ALCPT\s+|ECL\s+|ALCPT\s+)?(?:practice\s+)?questions\b)', 'total', lambda v: v >= 3000 and v != N['listen']),
     (rf'{NUM}(?=\s+grammar questions)', 'grammar', lambda v: v >= 500),
     (rf'{NUM}(?=\s+vocabulary questions)', 'vocab', lambda v: v >= 500),
     (rf'{NUM}(?=\s+phrasal verb questions)', 'phrasal_q', lambda v: v >= 100),
