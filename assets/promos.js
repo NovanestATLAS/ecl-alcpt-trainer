@@ -212,8 +212,11 @@
     });
   }
 
+  /* utility pages (about, contact, legal, changelog, 404): no partner or app
+     cards, so their few lines of text are not outweighed by promotions */
+  var UTILITY = /\/(?:about|contact|privacy|terms|updates|404)\.html$|\/advertise-with-us\//.test(location.pathname);
   function run() {
-    if (!doc.querySelector('main')) return;
+    if (!doc.querySelector('main') || UTILITY) return;
     fillTestBreaks();
     var slot = doc.querySelector('.mf-slot');
     var art = doc.querySelector('main article.prose'), side = doc.querySelector('main .aside');
