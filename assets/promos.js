@@ -55,13 +55,14 @@
   }
   function appCard(place, side) {
     var c = doc.createElement('aside');
-    c.className = 'app-card' + (side ? ' app-card--side' : '');
+    var compact = /_(?:lessons|tests)_hub$/.test(place || '');
+    c.className = 'app-card' + (side ? ' app-card--side' : '') + (compact ? ' app-card--compact' : '');
     c.setAttribute('aria-label', T.label); c.setAttribute('data-tr-skip', '');
     c.innerHTML =
       '<img class="ac-icon" src="' + BASE + 'img/logo-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async">' +
       '<div class="ac-body"><p class="ac-kick">' + T.kick + '</p>' +
       '<p class="ac-title" lang="en" dir="ltr">ECL &amp; ALCPT English Trainer</p><p class="ac-tag">' + T.tag + '</p>' +
-      '<ul class="ac-pts"><li>' + T.pts.join('</li><li>') + '</li></ul>' +
+      (!compact ? '<ul class="ac-pts"><li>' + T.pts.join('</li><li>') + '</li></ul>' : '') +
       '<a class="ac-cta" data-google-vignette="false" href="' + playUrl(place) + '" target="_blank" rel="noopener">' + PLAY + T.cta + '</a></div>';
     c.querySelector('.ac-cta').addEventListener('click', function () { track('promo_click', { kind: 'app', placement: place }); });
     seen(c, function () { track('promo_view', { kind: 'app', placement: place }); });
@@ -71,12 +72,16 @@
   /* ---------------------------- italki banner ---------------------------- */
   function italkiBanner(place) {
     var i = BASE + 'img/promo/italki-tutor-', d = doc.createElement('div');
-    d.className = 'promo-banner'; d.setAttribute('data-tutor', ''); d.setAttribute('lang', 'en'); d.setAttribute('dir', 'ltr');
+    d.className = 'promo-banner' + (/(?:lessons|tests)_hub$/.test(place || '') ? ' promo-banner--compact' : ''); d.setAttribute('data-tutor', ''); d.setAttribute('lang', 'en'); d.setAttribute('dir', 'ltr');
     d.setAttribute('data-tr-skip', '');
-    d.innerHTML = '<a class="pb-link" data-google-vignette="false" href="' + ITALKI + '" target="_blank" rel="sponsored nofollow noopener">' +
-      '<img src="' + i + '800.webp" srcset="' + i + '800.webp 800w, ' + i + '1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 32px), 720px" ' +
-      'width="1400" height="606" loading="lazy" decoding="async" alt="italki: Speak English with a real tutor. One-to-one video lessons on italki, ' +
-      'at the times you choose. Pay per lesson. Find a tutor on italki"></a>';
+    if (/(?:lessons|tests)_hub$/.test(place || '')) {
+      d.innerHTML = '<p>Want speaking practice too? <a class="pb-link" data-google-vignette="false" href="' + ITALKI + '" target="_blank" rel="sponsored nofollow noopener">Find an English tutor on italki</a> (affiliate link).</p>';
+    } else {
+      d.innerHTML = '<a class="pb-link" data-google-vignette="false" href="' + ITALKI + '" target="_blank" rel="sponsored nofollow noopener">' +
+        '<img src="' + i + '800.webp" srcset="' + i + '800.webp 800w, ' + i + '1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 32px), 720px" ' +
+        'width="1400" height="606" loading="lazy" decoding="async" alt="italki: Speak English with a real tutor. One-to-one video lessons on italki, ' +
+        'at the times you choose. Pay per lesson. Find a tutor on italki"></a>';
+    }
     d.querySelector('.pb-link').addEventListener('click', function () { track('promo_click', { kind: 'italki', placement: place }); });
     if (g.ECL_ITALKI) g.ECL_ITALKI.watch(d); else d.classList.add('is-live');
     return d;
@@ -227,7 +232,7 @@
       var kinds = [];
       if (canItalki() && !hasItalki()) kinds.push('italki');
       if (canApp() && !appBar) kinds.push('app');
-      if (canPreply()) kinds.push('preply');
+      if (canPreply() && !/^(?:lessons|tests)_hub$/.test(slot.getAttribute('data-mf-place') || '')) kinds.push('preply');
       var k = pick(kinds), c = k && make(k, slot.getAttribute('data-mf-place') || 'slot', roomOf(slot));
       if (c) slot.appendChild(c);
       if (art && k !== 'italki' && k !== 'preply') put(endBanner(art), endSpot(art));
