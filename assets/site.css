@@ -793,6 +793,18 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.4}
   .app-card .ac-title{font-size:1.3rem}
   .app-card ul.ac-pts,.prose .app-card ul.ac-pts{clear:both;padding-top:4px}.app-card a.ac-cta{width:100%}}
 @media (prefers-reduced-motion:reduce){.app-card,.app-card *,.app-card *::after{animation:none!important;transition:none!important}}
+
+/* Compact partner/app cards on short hub pages: keep instructional listings dominant. */
+.app-card--compact{grid-template-columns:44px minmax(0,1fr);gap:12px;margin:1em 0;padding:12px 16px;border-radius:12px}
+.app-card--compact .ac-icon{width:44px;height:44px;border-radius:10px}
+.app-card--compact .ac-kick{font-size:.68rem}
+.app-card--compact .ac-title{font-size:1.05rem;margin:2px 0}
+.app-card--compact .ac-tag{font-size:.86rem}
+.app-card--compact a.ac-cta{display:inline-flex;width:auto;margin-top:7px;padding:7px 11px;font-size:.84rem}
+.promo-banner--compact{max-width:none;margin:.7em 0;padding:10px 14px;border:1px solid var(--line,#d7deea);border-radius:10px;background:var(--surface,#f7f9fc);box-shadow:none;font-size:.92rem}
+.promo-banner--compact p{margin:0}
+.promo-banner--compact .pb-link{display:inline;font-weight:700;text-decoration:underline}
+.promo-banner--compact .pb-link::after{display:none}
 @media print{.app-card{display:none}}
 
 /* Ad slots (assets/ads.js, Adsterra banners). A slot shows only when its banner is switched on (html.adz-on-A,
