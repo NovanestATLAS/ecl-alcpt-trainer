@@ -28,6 +28,13 @@
      . Or run:  node tools/check-monetization.js   (checks this file offline)
    ========================================================================== */
 window.ECL_MONETIZATION = {
+  /* PAUSE ALL PROMOTIONS while Google AdSense reviews the site (Dec 2026).
+     true: no italki or Preply banner, card or link block, no study-resources
+     section and no app card added by promos.js or the web trainer, on every
+     page. The plain Play Store links in the menu, header and footer stay.
+     Set it to false after AdSense approves the site to bring them all back
+     exactly as they were. */
+  promotionsPaused: true,
 
   /* ----------------------------- italki ----------------------------------- */
   italki: {

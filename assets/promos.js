@@ -222,6 +222,7 @@
   var UTILITY = /\/(?:about|contact|privacy|terms|updates|404)\.html$|\/advertise-with-us\//.test(location.pathname);
   function run() {
     if (!doc.querySelector('main') || UTILITY) return;
+    if ((g.ECL_MONETIZATION || {}).promotionsPaused === true) return;   // assets/monetization-config.js
     fillTestBreaks();
     var slot = doc.querySelector('.mf-slot');
     var art = doc.querySelector('main article.prose'), side = doc.querySelector('main .aside');

@@ -191,7 +191,7 @@
   }
   /* web trainer: under the results screen buttons (after the promo card or ad that may already be there) */
   function trainerResult(root) {
-    if (!root || root.querySelector('.mon-res')) return;
+    if (!root || root.querySelector('.mon-res') || CFG.promotionsPaused === true) return;
     var nav = null;
     root.querySelectorAll('.navrow').forEach(function (n) { if (n.querySelector('button[onclick*="goTab(\'home\')"]')) nav = n; });
     if (!nav) return;
@@ -229,7 +229,7 @@
      cards, so their few lines of text are not outweighed by promotions */
   var UTILITY = /\/(?:about|contact|privacy|terms|updates|404)\.html$|\/advertise-with-us\//.test(location.pathname);
   function run() {
-    if (PRACTICE || UTILITY) return;
+    if (PRACTICE || UTILITY || CFG.promotionsPaused === true) return;   // assets/monetization-config.js
     mountHome(); mountArticle(); mountHub(); watchResults();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', run); else run();

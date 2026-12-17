@@ -203,6 +203,7 @@
     '<path d="M16 20c0-6 4-9 8-9s8 3 8 8c-2-2-5-3-8-3s-6 2-8 4z" fill="#3A2A22"/>' +
     '<path d="M15 21a9 9 0 0 1 18 0" stroke="#14243D" stroke-width="2" fill="none"/><rect x="13" y="19" width="4" height="6" rx="2" fill="#14243D"/></svg>';
   function promoCard(place, after) {
+    if (MON.promotionsPaused === true) return null;      // assets/monetization-config.js
     var q = quota();
     if (q.n >= DAILY) return null;
     var p = nextPromo(place);

@@ -42,7 +42,7 @@
   (function () {
     function hidden() {
       var M = window.ECL_MONETIZATION;
-      return !!(M && M.italki && M.italki.enabled === false);          // switched off in assets/monetization-config.js
+      return !!(M && (M.promotionsPaused === true || (M.italki && M.italki.enabled === false)));          // switched off in assets/monetization-config.js
     }
     function live(c) { c.classList.add('is-live'); if (window.ECL_TRACK) window.ECL_TRACK('italki_view', { page: location.pathname }); }
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
