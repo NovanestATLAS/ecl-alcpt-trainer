@@ -3,7 +3,7 @@
    Every listening line is recorded once with Kokoro TTS, a free open-source
    voice model run on GitHub's own machines (no API, no key, no billing),
    and served as a plain MP3 file (assets/audio/listening/,
-   tools/listening-audio/): the men (am_michael and am_fenrir, by question
+   tools/listening-audio/): the men (Supertonic M1 and am_fenrir, by question
    number) and the woman (af_heart), one file per line, named after the
    question (L04-2.mp3 = 2nd line of question L04). manifest.js
    (window.ECL_LISTEN_AUDIO) gives the hash of every recorded line and a
