@@ -2,9 +2,15 @@
 """Recordings of the listening questions - Kokoro TTS (free, open-source, runs locally).
 
 Kokoro-82M (Apache 2.0, https://github.com/hexgrad/kokoro) runs on the machine
-itself: no paid API, no API key, no billing. Voices, speed 1.0:
-  . the man: am_michael for questions L01 to L155, am_liam for L156 and after
+itself: no paid API, no API key, no billing. Voices (owner's choice, December 2026):
+  . the men: am_michael (odd question numbers) and am_fenrir (even numbers)
   . the woman: af_heart
+Each voice has its own speed (SPEEDS), so that all three speak at about 160 words
+a minute. At speed 1.0 they ran at 200 to 230, too fast for learners. The voice
+is recorded slowly; the finished sound is never stretched. Every line is measured
+after it is recorded: above PACE_MAX characters a second it is recorded again,
+slower. Long talks are read a few sentences at a time (long texts make the voices
+rush). paced.txt lists the older lines that had to be recorded again this way.
 
 Collects every listening line of the website:
   . practice/js/listening-data.js  (Listening practice, ECL and ALCPT timed exams)
@@ -36,10 +42,13 @@ MANIFEST_JS = os.path.join(OUT, 'manifest.js')
 DEMO_JSON = os.path.join(OUT, 'demo.json')    # listening questions of the home-page demo
 DEMO_SIZE = 300
 MODEL = 'hexgrad/Kokoro-82M'
-VOICES = {'M': 'am_michael', 'W': 'af_heart'}
-MAN_NEW = 'am_liam'             # the man of the questions added in October 2026
-NEW_FROM = 156                  # ... L156 and after
-SPEED = 1.0
+MEN = ('am_fenrir', 'am_michael')   # even question numbers, odd question numbers
+WOMAN = 'af_heart'
+SPEEDS = {'am_michael': 0.88, 'am_fenrir': 0.80, 'af_heart': 0.78}   # about 160 words a minute
+PACE_MAX, PACE_AIM, SPEED_MIN = 15.8, 15.0, 0.58    # characters a second, pauses included
+LONG = 250                      # characters: longer lines are read in parts
+PACED = os.path.join(ROOT, 'tools', 'listening-audio', 'paced.txt')
+VOICES = {'M': MEN[1], 'M2': MEN[0], 'W': WOMAN}
 SR = 24000                      # Kokoro's own sample rate
 BITRATE = '48k'                 # mono MP3: clear speech, about 6 KB a second
 
@@ -67,11 +76,24 @@ def spoken(text):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+def in_parts(text):
+    """Long talks: groups of whole sentences, about 150 characters each."""
+    if len(text) <= LONG:
+        return [text]
+    out = []
+    for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"])', text):
+        if out and (len(out[-1]) + len(x) < 150 or re.search(r'\b(?:Mr|Mrs|Ms|Dr|St|Sgt|Lt|Capt|Col|Gen|Maj)\.$', out[-1])):
+            out[-1] += ' ' + x
+        else:
+            out.append(x)
+    return out
+
+
 def voice_of(qid, role):
     if role == 'W':
-        return VOICES['W']
+        return WOMAN
     n = re.sub(r'\D', '', qid)
-    return MAN_NEW if n and int(n) >= NEW_FROM else VOICES['M']
+    return MEN[int(n or 1) % 2]
 
 
 def text_mark(text):
@@ -92,19 +114,21 @@ def text_mark(text):
             return out
 
 
-def line_hash(voice, text):
-    return hashlib.sha1(('kokoro|%s|%s|%s' % (voice, SPEED, text)).encode('utf-8')).hexdigest()[:10]
+def line_hash(voice, text, paced=False):
+    return hashlib.sha1(('kokoro|%s|%s|%s%s' % (voice, SPEEDS[voice], text, '|paced' if paced else '')).encode('utf-8')).hexdigest()[:10]
 
 
 def plan(items):
     """Every line of every question: {id: [{file, role, voice, text, hash}]}"""
+    paced = {x.strip() + '.mp3' for x in open(PACED, encoding='utf-8') if x.strip() and x[0] != '#'}
     out = {}
     for it in items:
         lines = []
         for n, (role, text) in enumerate(it['L'], 1):
             r = 'W' if role == 'W' else 'M'
             v = voice_of(it['id'], r)
-            lines.append({'file': '%s-%d.mp3' % (it['id'], n), 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text)})
+            f = '%s-%d.mp3' % (it['id'], n)
+            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, f in paced)})
         out[it['id']] = lines
     return out
 
@@ -123,8 +147,8 @@ def write_manifest(want, done):
         ok = [l for l in lines if done.get(l['file']) == l['hash'] and os.path.exists(os.path.join(OUT, l['file']))]
         if len(ok) == len(lines):
             items[qid] = lines
-    voices = {'M': VOICES['M'], 'M_new': MAN_NEW, 'W': VOICES['W'], 'new_from': 'L%d' % NEW_FROM}
-    m = {'v': 2, 'engine': 'Kokoro TTS', 'model': MODEL, 'voices': voices, 'speed': SPEED,
+    voices = dict(VOICES)
+    m = {'v': 2, 'engine': 'Kokoro TTS', 'model': MODEL, 'voices': voices, 'speed': SPEEDS,
          'format': 'MP3 %s mono %d Hz' % (BITRATE, SR), 'count': sum(len(v) for v in items.values()), 'items': items}
     os.makedirs(OUT, exist_ok=True)
     with open(MANIFEST_JSON, 'w', encoding='utf-8') as f:
@@ -154,9 +178,9 @@ def write_manifest(want, done):
     with open(DEMO_JSON, 'w', encoding='utf-8') as f:
         json.dump({'v': 1, 'items': demo}, f, ensure_ascii=False, separators=(',', ':'))
     with open(MANIFEST_JS, 'w', encoding='utf-8') as f:
-        f.write('/* Question-to-audio manifest of the listening questions (Kokoro TTS, speed 1.0: man\n'
-                '   am_michael, am_liam from L%d; woman af_heart). Generated by tools/listening-audio/generate.py. */\n'
-                'window.ECL_LISTEN_AUDIO = ' % NEW_FROM + json.dumps(web, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        f.write('/* Question-to-audio manifest of the listening questions (Kokoro TTS: men am_michael\n'
+                '   and am_fenrir, woman af_heart). Generated by tools/listening-audio/generate.py. */\n'
+                'window.ECL_LISTEN_AUDIO = ' + json.dumps(web, ensure_ascii=False, separators=(',', ':')) + ';\n')
     return m
 
 
@@ -167,12 +191,32 @@ class Kokoro:
         self.np, self.sf = np, sf
         self.pipe = KPipeline(lang_code='a', repo_id=MODEL)          # 'a' = American English
 
-    def mp3(self, voice, text, dest):
-        parts = [r.audio for r in self.pipe(spoken(text), voice=voice, speed=SPEED, split_pattern=r'\n+') if r.audio is not None]
-        if not parts:
+    def say(self, voice, text, speed):
+        """One line without silence at its ends, parts joined with a short pause."""
+        np, out = self.np, []
+        for part in in_parts(spoken(text)):
+            for r in self.pipe(part, voice=voice, speed=speed, split_pattern=r'\n+'):
+                if r.audio is None:
+                    continue
+                x = r.audio.cpu().numpy().astype('float32')
+                loud = np.where(np.abs(x) > 0.01)[0]
+                if len(loud):
+                    out += [x[max(0, loud[0] - SR // 25):loud[-1] + SR // 10], np.zeros(int(SR * 0.3), dtype='float32')]
+        if not out:
             sys.exit('Kokoro produced no audio for: ' + text)
-        pause = self.np.zeros(int(SR * 0.12), dtype='float32')     # a breath between long sentences
-        audio = self.np.concatenate([x for p in parts for x in (p.cpu().numpy().astype('float32'), pause)][:-1])
+        return np.concatenate(out[:-1])
+
+    def mp3(self, voice, text, dest):
+        speed = SPEEDS[voice]
+        audio = self.say(voice, text, speed)
+        for _ in range(3):                                          # the pace check
+            pace = len(text) / (len(audio) / SR)
+            if pace <= PACE_MAX or speed <= SPEED_MIN:
+                break
+            speed = max(SPEED_MIN, speed * PACE_AIM / pace)
+            audio = self.say(voice, text, speed)
+        quiet = self.np.zeros(SR // 5, dtype='float32')
+        audio = self.np.concatenate([quiet, audio, quiet])
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as w:
             self.sf.write(w.name, audio, SR)
         try:
@@ -231,7 +275,7 @@ def main():
     print('Questions with audio : %d (%d lines: %d man / %d woman, %d characters)' % (
         len(want), n_lines, sum(1 for v in want.values() for l in v if l['role'] == 'M'),
         sum(1 for v in want.values() for l in v if l['role'] == 'W'), chars))
-    print('Voices               : man %s (%s from L%d), woman %s, speed %.1f' % (VOICES['M'], MAN_NEW, NEW_FROM, VOICES['W'], SPEED))
+    print('Voices               : men %s and %s, woman %s, speeds %s' % (MEN[1], MEN[0], WOMAN, SPEEDS))
     print('Up to date           : %d questions; to record: %d' % (len(want) - len(todo_ids), len(todo_ids)))
     if stray:
         print('Test-page lines not found in listening-data.js (they keep the browser voice): %d' % len(stray))
