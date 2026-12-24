@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Recordings of the listening questions - Kokoro TTS (free, open-source, runs locally).
+"""Recordings of the listening questions (free voice models, run locally).
 
 Kokoro-82M (Apache 2.0, https://github.com/hexgrad/kokoro) runs on the machine
-itself: no paid API, no API key, no billing. Voices (owner's choice, December 2026):
-  . the men: am_michael (odd question numbers) and am_fenrir (even numbers)
-  . the woman: af_heart
+itself: no paid API, no API key, no billing. So does Supertonic 3 (OpenRAIL-M,
+https://github.com/supertone-inc/supertonic; its licence asks to say that the audio
+is computer-generated: about.html does). Voices (owner's choice, December 2026):
+  . the men: st_M1 (Supertonic M1, odd question numbers) and am_fenrir (Kokoro, even numbers)
+  . the woman: af_heart (Kokoro)
 Each voice has its own speed (SPEEDS), so that all three speak at about 160 words
 a minute. At speed 1.0 they ran at 200 to 230, too fast for learners. The voice
 is recorded slowly; the finished sound is never stretched. Every line is measured
@@ -31,7 +33,7 @@ speed and text). Grammar, vocabulary, idioms... are not concerned.
   python3 tools/listening-audio/generate.py --all --shard 0 --shards 8 --out new   (one batch of 8, GitHub)
   python3 tools/listening-audio/generate.py --merge new                            (manifest after the batches)
 
-Needs: pip install "kokoro>=0.9.4" soundfile; espeak-ng and ffmpeg.
+Needs: pip install "kokoro>=0.9.4" "supertonic==1.3.1" soundfile; espeak-ng and ffmpeg.
 """
 import argparse, glob, hashlib, html, json, os, re, subprocess, sys, tempfile, time
 
@@ -42,10 +44,11 @@ MANIFEST_JS = os.path.join(OUT, 'manifest.js')
 DEMO_JSON = os.path.join(OUT, 'demo.json')    # listening questions of the home-page demo
 DEMO_SIZE = 300
 MODEL = 'hexgrad/Kokoro-82M'
-MEN = ('am_fenrir', 'am_michael')   # even question numbers, odd question numbers
+MEN = ('am_fenrir', 'st_M1')   # even question numbers, odd question numbers
 WOMAN = 'af_heart'
-SPEEDS = {'am_michael': 0.88, 'am_fenrir': 0.80, 'af_heart': 0.78}   # about 160 words a minute
+SPEEDS = {'st_M1': 0.79, 'am_fenrir': 0.80, 'af_heart': 0.78}   # about 160 words a minute
 PACE_MAX, PACE_AIM, SPEED_MIN = 15.8, 15.0, 0.58    # characters a second, pauses included
+ST_SPEED_MIN = 0.7              # Supertonic's own limit
 LONG = 250                      # characters: longer lines are read in parts
 PACED = os.path.join(ROOT, 'tools', 'listening-audio', 'paced.txt')
 VOICES = {'M': MEN[1], 'M2': MEN[0], 'W': WOMAN}
@@ -74,6 +77,10 @@ def spoken(text):
     t = re.sub(r'[“”]', '"', t)
     t = re.sub(r'[–—]', ', ', t)
     return re.sub(r'\s+', ' ', t).strip()
+
+
+def rate_of(voice):
+    return 44100 if voice.startswith('st_') else SR
 
 
 def in_parts(text):
@@ -114,13 +121,18 @@ def text_mark(text):
             return out
 
 
-def line_hash(voice, text, paced=False):
-    return hashlib.sha1(('kokoro|%s|%s|%s%s' % (voice, SPEEDS[voice], text, '|paced' if paced else '')).encode('utf-8')).hexdigest()[:10]
+def line_hash(voice, text, paced=''):
+    engine = 'supertonic3' if voice.startswith('st_') else 'kokoro'
+    return hashlib.sha1((engine + '|%s|%s|%s%s' % (voice, SPEEDS[voice], text, paced)).encode('utf-8')).hexdigest()[:10]
 
 
 def plan(items):
     """Every line of every question: {id: [{file, role, voice, text, hash}]}"""
-    paced = {x.strip() + '.mp3' for x in open(PACED, encoding='utf-8') if x.strip() and x[0] != '#'}
+    paced = {}                                  # a later line of the file wins ("L04-2 2" = second pass)
+    for x in open(PACED, encoding='utf-8'):
+        if x.strip() and x[0] != '#':
+            name, _, turn = x.strip().partition(' ')
+            paced[name + '.mp3'] = '|paced' + turn
     out = {}
     for it in items:
         lines = []
@@ -128,7 +140,7 @@ def plan(items):
             r = 'W' if role == 'W' else 'M'
             v = voice_of(it['id'], r)
             f = '%s-%d.mp3' % (it['id'], n)
-            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, f in paced)})
+            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, paced.get(f, ''))})
         out[it['id']] = lines
     return out
 
@@ -148,7 +160,7 @@ def write_manifest(want, done):
         if len(ok) == len(lines):
             items[qid] = lines
     voices = dict(VOICES)
-    m = {'v': 2, 'engine': 'Kokoro TTS', 'model': MODEL, 'voices': voices, 'speed': SPEEDS,
+    m = {'v': 2, 'engine': 'Kokoro TTS, Supertonic 3', 'model': MODEL + ', Supertone/supertonic-3', 'voices': voices, 'speed': SPEEDS,
          'format': 'MP3 %s mono %d Hz' % (BITRATE, SR), 'count': sum(len(v) for v in items.values()), 'items': items}
     os.makedirs(OUT, exist_ok=True)
     with open(MANIFEST_JSON, 'w', encoding='utf-8') as f:
@@ -178,8 +190,8 @@ def write_manifest(want, done):
     with open(DEMO_JSON, 'w', encoding='utf-8') as f:
         json.dump({'v': 1, 'items': demo}, f, ensure_ascii=False, separators=(',', ':'))
     with open(MANIFEST_JS, 'w', encoding='utf-8') as f:
-        f.write('/* Question-to-audio manifest of the listening questions (Kokoro TTS: men am_michael\n'
-                '   and am_fenrir, woman af_heart). Generated by tools/listening-audio/generate.py. */\n'
+        f.write('/* Question-to-audio manifest of the listening questions (men Supertonic M1\n'
+                '   and Kokoro am_fenrir, woman Kokoro af_heart). Generated by tools/listening-audio/generate.py. */\n'
                 'window.ECL_LISTEN_AUDIO = ' + json.dumps(web, ensure_ascii=False, separators=(',', ':')) + ';\n')
     return m
 
@@ -190,40 +202,66 @@ class Kokoro:
         from kokoro import KPipeline
         self.np, self.sf = np, sf
         self.pipe = KPipeline(lang_code='a', repo_id=MODEL)          # 'a' = American English
+        self.st = None
+
+    def supertonic(self, voice, text, speed):
+        if self.st is None:
+            from supertonic import TTS
+            self.st, self.styles = TTS(), {}
+        if voice not in self.styles:
+            self.styles[voice] = self.st.get_voice_style(voice[3:])
+        wav, _ = self.st.synthesize(text, self.styles[voice], total_steps=12, speed=speed, lang='en')
+        return self.np.squeeze(wav).astype('float32')
+
+    def sounds(self, voice, text, speed):
+        if voice.startswith('st_'):
+            return [self.supertonic(voice, text, speed)]
+        return [r.audio.cpu().numpy().astype('float32')
+                for r in self.pipe(text, voice=voice, speed=speed, split_pattern=r'\n+') if r.audio is not None]
 
     def say(self, voice, text, speed):
         """One line without silence at its ends, parts joined with a short pause."""
-        np, out = self.np, []
+        np, out, SR = self.np, [], rate_of(voice)
         for part in in_parts(spoken(text)):
-            for r in self.pipe(part, voice=voice, speed=speed, split_pattern=r'\n+'):
-                if r.audio is None:
-                    continue
-                x = r.audio.cpu().numpy().astype('float32')
+            for x in self.sounds(voice, part, speed):
                 loud = np.where(np.abs(x) > 0.01)[0]
                 if len(loud):
                     out += [x[max(0, loud[0] - SR // 25):loud[-1] + SR // 10], np.zeros(int(SR * 0.3), dtype='float32')]
         if not out:
             sys.exit('Kokoro produced no audio for: ' + text)
-        return np.concatenate(out[:-1])
+        audio = np.concatenate(out[:-1])
+        # silences longer than 0.7 s inside a line are cut to 0.6 s
+        loud = np.where(np.abs(audio) > 0.01)[0]
+        keep, last = [], 0
+        for k in np.where(np.diff(loud) > SR * 0.7)[0]:
+            keep.append(audio[last:loud[k] + int(SR * 0.3)])
+            last = loud[k + 1] - int(SR * 0.3)
+        return np.concatenate(keep + [audio[last:]])
 
     def mp3(self, voice, text, dest):
-        speed = SPEEDS[voice]
+        speed, SR = SPEEDS[voice], rate_of(voice)
+        slowest = ST_SPEED_MIN if voice.startswith('st_') else SPEED_MIN
         audio = self.say(voice, text, speed)
         for _ in range(3):                                          # the pace check
             pace = len(text) / (len(audio) / SR)
-            if pace <= PACE_MAX or speed <= SPEED_MIN:
+            if pace <= PACE_MAX or speed <= slowest:
                 break
-            speed = max(SPEED_MIN, speed * PACE_AIM / pace)
+            speed = max(slowest, speed * PACE_AIM / pace)
             audio = self.say(voice, text, speed)
+        if voice.startswith('st_'):                                 # each take differs a little: keep the calmest
+            for _ in range(4):
+                if len(text) / (len(audio) / SR) <= PACE_MAX:
+                    break
+                audio = max(audio, self.say(voice, text, speed), key=len)
         quiet = self.np.zeros(SR // 5, dtype='float32')
         audio = self.np.concatenate([quiet, audio, quiet])
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as w:
             self.sf.write(w.name, audio, SR)
         try:
-            # same loudness for both voices; mono 24 kHz 48 kbps; no tags
+            # same loudness for every voice; mono; no tags
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name,
                             '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ac', '1', '-ar', str(SR),
-                            '-codec:a', 'libmp3lame', '-b:a', BITRATE, '-map_metadata', '-1', '-id3v2_version', '0',
+                            '-codec:a', 'libmp3lame', '-b:a', BITRATE if SR == 24000 else '64k', '-map_metadata', '-1', '-id3v2_version', '0',
                             dest], check=True)
         finally:
             os.unlink(w.name)
