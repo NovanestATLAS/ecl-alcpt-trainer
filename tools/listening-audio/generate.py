@@ -121,14 +121,18 @@ def text_mark(text):
             return out
 
 
-def line_hash(voice, text, paced=False):
+def line_hash(voice, text, paced=''):
     engine = 'supertonic3' if voice.startswith('st_') else 'kokoro'
-    return hashlib.sha1((engine + '|%s|%s|%s%s' % (voice, SPEEDS[voice], text, '|paced' if paced else '')).encode('utf-8')).hexdigest()[:10]
+    return hashlib.sha1((engine + '|%s|%s|%s%s' % (voice, SPEEDS[voice], text, paced)).encode('utf-8')).hexdigest()[:10]
 
 
 def plan(items):
     """Every line of every question: {id: [{file, role, voice, text, hash}]}"""
-    paced = {x.strip() + '.mp3' for x in open(PACED, encoding='utf-8') if x.strip() and x[0] != '#'}
+    paced = {}                                  # a later line of the file wins ("L04-2 2" = second pass)
+    for x in open(PACED, encoding='utf-8'):
+        if x.strip() and x[0] != '#':
+            name, _, turn = x.strip().partition(' ')
+            paced[name + '.mp3'] = '|paced' + turn
     out = {}
     for it in items:
         lines = []
@@ -136,7 +140,7 @@ def plan(items):
             r = 'W' if role == 'W' else 'M'
             v = voice_of(it['id'], r)
             f = '%s-%d.mp3' % (it['id'], n)
-            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, f in paced)})
+            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, paced.get(f, ''))})
         out[it['id']] = lines
     return out
 
@@ -225,7 +229,14 @@ class Kokoro:
                     out += [x[max(0, loud[0] - SR // 25):loud[-1] + SR // 10], np.zeros(int(SR * 0.3), dtype='float32')]
         if not out:
             sys.exit('Kokoro produced no audio for: ' + text)
-        return np.concatenate(out[:-1])
+        audio = np.concatenate(out[:-1])
+        # silences longer than 0.7 s inside a line are cut to 0.6 s
+        loud = np.where(np.abs(audio) > 0.01)[0]
+        keep, last = [], 0
+        for k in np.where(np.diff(loud) > SR * 0.7)[0]:
+            keep.append(audio[last:loud[k] + int(SR * 0.3)])
+            last = loud[k + 1] - int(SR * 0.3)
+        return np.concatenate(keep + [audio[last:]])
 
     def mp3(self, voice, text, dest):
         speed, SR = SPEEDS[voice], rate_of(voice)
@@ -237,6 +248,11 @@ class Kokoro:
                 break
             speed = max(slowest, speed * PACE_AIM / pace)
             audio = self.say(voice, text, speed)
+        if voice.startswith('st_'):                                 # each take differs a little: keep the calmest
+            for _ in range(4):
+                if len(text) / (len(audio) / SR) <= PACE_MAX:
+                    break
+                audio = max(audio, self.say(voice, text, speed), key=len)
         quiet = self.np.zeros(SR // 5, dtype='float32')
         audio = self.np.concatenate([quiet, audio, quiet])
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as w:
