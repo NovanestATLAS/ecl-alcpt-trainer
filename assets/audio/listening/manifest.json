@@ -529,7 +529,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "How was the movie?",
-    "hash": "2759a3c54a"
+    "hash": "5646a27eab"
    },
    {
     "file": "L47-2.mp3",
@@ -1275,7 +1275,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "What did you get on the listening test?",
-    "hash": "06a861dfda"
+    "hash": "5eead78cf9"
    }
   ],
   "L108": [
@@ -1300,7 +1300,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Listen up. Tomorrow's fitness test will start at zero six hundred on the track behind the gym. You will do push-ups first, then sit-ups, and you will finish with a two-mile run. If you have an injury, report to me before the test begins.",
-    "hash": "d19f7edd3b"
+    "hash": "d03043fd2c"
    }
   ],
   "L110": [
@@ -1441,7 +1441,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Are you going to apply for the instructor course in Texas?",
-    "hash": "0ce89db010"
+    "hash": "29c4c02713"
    },
    {
     "file": "L121-2.mp3",
@@ -1473,7 +1473,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "It's Building Twenty-two, a ten-minute walk. Turn right at the flagpole and look for the brick building across from the parking lot.",
-    "hash": "aa0b0c113e"
+    "hash": "e787840ff9"
    },
    {
     "file": "L123-3.mp3",
@@ -1730,7 +1730,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Attention all hands. A storm is expected to reach the port tomorrow afternoon, so the ship will leave at zero six hundred instead of fourteen hundred. Shore leave ends at twenty-one hundred tonight. All personnel who are ashore must be back on board by that time.",
-    "hash": "1bdd8203e7"
+    "hash": "6a4b72c759"
    }
   ],
   "L146": [
@@ -2060,7 +2060,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "There's a lot behind the chapel.",
-    "hash": "88ba33559f"
+    "hash": "b3f2539e01"
    },
    {
     "file": "L165-3.mp3",
@@ -3877,7 +3877,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I'll walk with you in the mornings.",
-    "hash": "ba94231a00"
+    "hash": "97210860b5"
    },
    {
     "file": "L301-3.mp3",
@@ -3930,7 +3930,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I guess so.",
-    "hash": "4daeb8799d"
+    "hash": "faaa130cb1"
    }
   ],
   "L311": [
@@ -4114,7 +4114,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "That's fine. It's at the Italian place.",
-    "hash": "e63ccca1c4"
+    "hash": "8386c4b47f"
    }
   ],
   "L334": [
@@ -4229,7 +4229,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Well, that's nice.",
-    "hash": "2e14b9f94d"
+    "hash": "4988924431"
    }
   ],
   "L340": [
@@ -4321,7 +4321,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Fine with me.",
-    "hash": "39798ee339"
+    "hash": "0b4dc7ca4f"
    }
   ],
   "L346": [
@@ -4436,7 +4436,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Let's go tomorrow, then.",
-    "hash": "e4741d1243"
+    "hash": "cdaaf573d9"
    }
   ],
   "L358": [
@@ -4468,7 +4468,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Do you have any vegetarian dishes?",
-    "hash": "11f553911e"
+    "hash": "c6cd5f68b7"
    },
    {
     "file": "L359-2.mp3",
@@ -4528,7 +4528,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "That's good news.",
-    "hash": "8a894fa258"
+    "hash": "8e610d5ed0"
    }
   ],
   "L362": [
@@ -4937,7 +4937,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "They haven't made up their minds yet.",
-    "hash": "ee108d347c"
+    "hash": "33809ae413"
    }
   ],
   "L396": [
@@ -5161,7 +5161,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "He's got a good head on his shoulders.",
-    "hash": "d73d63c15e"
+    "hash": "c2fda623c0"
    }
   ],
   "L419": [
@@ -5328,7 +5328,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I wouldn't bet on it.",
-    "hash": "56d5b1be91"
+    "hash": "13f7544ea3"
    }
   ],
   "L436": [
@@ -5703,7 +5703,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I hit the bull's-eye every time.",
-    "hash": "1035926820"
+    "hash": "538ef9cc16"
    }
   ],
   "L488": [
@@ -5751,7 +5751,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Here, try my reading glasses.",
-    "hash": "829de5c7d1"
+    "hash": "0fe8fc903f"
    }
   ],
   "L492": [
@@ -5783,7 +5783,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The lower tooth on the left.",
-    "hash": "cad007c1c2"
+    "hash": "06b0f9be3b"
    }
   ],
   "L494": [
@@ -6160,7 +6160,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I've been coughing for a week.",
-    "hash": "5b2ba0676e"
+    "hash": "4934244656"
    },
    {
     "file": "L529-2.mp3",
@@ -6439,7 +6439,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Follow the red line on the floor.",
-    "hash": "45084cda3f"
+    "hash": "30d3eaa1a8"
    }
   ],
   "L561": [
@@ -6503,7 +6503,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "How long will it take?",
-    "hash": "9e8c6d4a41"
+    "hash": "716bc32bf5"
    }
   ],
   "L566": [
@@ -6775,7 +6775,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Six hours, two more than usual.",
-    "hash": "b8df41030b"
+    "hash": "a82ff719cd"
    }
   ],
   "L594": [
@@ -6855,7 +6855,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "About thirty miles, or forty minutes.",
-    "hash": "569bfae564"
+    "hash": "9fd0d75683"
    }
   ],
   "L602": [
@@ -7271,7 +7271,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The subway, by about fifteen minutes.",
-    "hash": "697d7fe1fc"
+    "hash": "3d273b90ad"
    }
   ],
   "L650": [
@@ -7406,7 +7406,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Three hours without stops, four with lunch.",
-    "hash": "ed48d9e87e"
+    "hash": "9428635893"
    }
   ],
   "L660": [
@@ -7639,7 +7639,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "What's the problem with your car?",
-    "hash": "7c4ae60dc1"
+    "hash": "627461a416"
    },
    {
     "file": "L677-2.mp3",
@@ -7735,7 +7735,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Why is the water off in the barracks?",
-    "hash": "29f98687d1"
+    "hash": "1811b3ea8e"
    },
    {
     "file": "L689-2.mp3",
@@ -7847,7 +7847,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Why hasn't the plane taken off?",
-    "hash": "83aabc98c3"
+    "hash": "812f78d6c3"
    },
    {
     "file": "L707-2.mp3",
@@ -7863,7 +7863,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Why did you move your desk?",
-    "hash": "61089239e7"
+    "hash": "d999550cd5"
    },
    {
     "file": "L711-2.mp3",
@@ -7879,7 +7879,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Why can't you come to the party?",
-    "hash": "4cd500b687"
+    "hash": "2922f80d40"
    },
    {
     "file": "L713-2.mp3",
@@ -7927,7 +7927,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Why don't you want to go to the beach?",
-    "hash": "e02d707306"
+    "hash": "7a397c2938"
    },
    {
     "file": "L723-2.mp3",
@@ -8471,7 +8471,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I can't log in to the computer.",
-    "hash": "eef786ddb6"
+    "hash": "155ae7b171"
    },
    {
     "file": "L779-2.mp3",
@@ -8679,7 +8679,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Are you working the holiday weekend?",
-    "hash": "a527d5ab21"
+    "hash": "46234bcc40"
    },
    {
     "file": "L797-2.mp3",
@@ -8759,7 +8759,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Are we going to make the deadline?",
-    "hash": "323b1397b7"
+    "hash": "5d3b6ab522"
    },
    {
     "file": "L803-2.mp3",
@@ -8910,7 +8910,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "And it uses less ink, too.",
-    "hash": "4082b53b40"
+    "hash": "a039217163"
    }
   ],
   "L822": [
@@ -9239,7 +9239,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Do you want to go to the lake on Sunday?",
-    "hash": "a268e8d24c"
+    "hash": "703e249864"
    },
    {
     "file": "L859-2.mp3",
@@ -9454,7 +9454,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Two hours if traffic is light.",
-    "hash": "53483f1d4f"
+    "hash": "a0fe8aa6e3"
    }
   ],
   "L879": [
@@ -9726,7 +9726,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Are you ready to go?",
-    "hash": "c5b0a83347"
+    "hash": "8de7f881ae"
    },
    {
     "file": "L909-2.mp3",
@@ -9854,7 +9854,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "How long does the cake need to cool?",
-    "hash": "ab6a2c2da1"
+    "hash": "f5e8a79fa4"
    },
    {
     "file": "L919-2.mp3",
@@ -9870,7 +9870,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Our flight is delayed two hours.",
-    "hash": "7d13422f52"
+    "hash": "d1c2913013"
    },
    {
     "file": "L921-2.mp3",
@@ -9886,7 +9886,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Where are you going on vacation?",
-    "hash": "46e851aad1"
+    "hash": "a5fb507a19"
    },
    {
     "file": "L923-2.mp3",
@@ -10101,7 +10101,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Call them; they'll hold them for you.",
-    "hash": "29f4ec4bd4"
+    "hash": "6674ea050c"
    }
   ],
   "L955": [
@@ -10110,7 +10110,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Attention, all passengers on Flight 482 to Denver. The departure gate has changed from Gate 12 to Gate 21. Boarding will begin in fifteen minutes. Please proceed to Gate 21 now.",
-    "hash": "947f1f8cfd"
+    "hash": "598caf8be3"
    }
   ],
   "L956": [
@@ -10164,7 +10164,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "This is a weather alert for the county. A severe thunderstorm is expected this afternoon, with strong winds and hail. Residents should stay indoors and avoid driving until the storm passes, probably around six this evening.",
-    "hash": "3078ec82e4"
+    "hash": "8459993076"
    }
   ],
   "L962": [
@@ -10182,7 +10182,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Attention, please. The eleven fifteen bus to Atlanta has been canceled due to mechanical problems. Passengers may take the twelve thirty bus at no extra charge or receive a full refund at the ticket window.",
-    "hash": "72fc06ec47"
+    "hash": "8b11eccd08"
    }
   ],
   "L964": [
@@ -10200,7 +10200,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Thank you for calling the base clinic. If this is an emergency, hang up and dial 911. To make an appointment, press one. For pharmacy information, press two. To speak to a nurse, press three.",
-    "hash": "132a423b4d"
+    "hash": "9a5f5b4193"
    }
   ],
   "L966": [
@@ -10218,7 +10218,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Soldiers, the range is closed today because of high winds. Your qualification has been moved to Thursday at the same time. Make sure your weapons are cleaned and ready by Wednesday evening.",
-    "hash": "ada1ed2884"
+    "hash": "f4f76f9441"
    }
   ],
   "L968": [
@@ -10236,7 +10236,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Hi, this is Tom from the car dealership. Your car is ready for pickup. The total for the service is two hundred and fifteen dollars. We're open until six today and from nine to noon tomorrow.",
-    "hash": "4477f9d95a"
+    "hash": "04cfe11fc0"
    }
   ],
   "L971": [
@@ -10245,7 +10245,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Everyone, the new parking rules start Monday. Lot A is for officers only. Enlisted personnel will park in Lots B and C. Visitors must park in the visitor lot near the main gate.",
-    "hash": "1dfbc8eb83"
+    "hash": "57851ea111"
    }
   ],
   "L972": [
@@ -10263,7 +10263,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "This is your captain speaking. We are beginning our descent into Seattle. The weather there is cloudy, with a temperature of fifty-two degrees. We will be on the ground in about twenty minutes.",
-    "hash": "2d57f4c340"
+    "hash": "be87f1a660"
    }
   ],
   "L974": [
@@ -10281,7 +10281,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "All new soldiers must report to the education center tomorrow at oh eight hundred for in-processing. Bring your orders, your ID card, and your medical records. The process will take most of the day.",
-    "hash": "ec015685fc"
+    "hash": "5cd8833606"
    }
   ],
   "L976": [
@@ -10299,7 +10299,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Good afternoon. I'm calling from the bank about your credit card. We noticed some unusual purchases in another state. Please call us back at the number on the back of your card as soon as possible.",
-    "hash": "3a49c5c2b3"
+    "hash": "a58e76a125"
    }
   ],
   "L978": [
@@ -10317,7 +10317,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Welcome to the museum. Our guided tour begins in ten minutes at the main entrance. It lasts about one hour and covers the history of aviation. Audio guides are also available at the front desk.",
-    "hash": "9c4be71d8b"
+    "hash": "694187977f"
    }
   ],
   "L981": [
@@ -10326,7 +10326,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Hi, Lisa, this is Carlos from work. The team lunch has moved from Thursday to Friday at noon, still at the Italian restaurant on Fourth Street. Let me know if you can still come.",
-    "hash": "6e19eb24f0"
+    "hash": "e0470c5bd6"
    }
   ],
   "L982": [
@@ -10344,7 +10344,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Platoon, tomorrow we will practice land navigation. Each team will receive a map, a compass, and five points to find. The team that finds all five points fastest will get the afternoon off.",
-    "hash": "bb98e2f8b9"
+    "hash": "75bdb7b949"
    }
   ],
   "L984": [
@@ -10380,7 +10380,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "All soldiers going on leave this weekend must attend a safety briefing on Friday at fifteen hundred in the auditorium. The briefing will cover driving safety and weather conditions. Attendance will be taken.",
-    "hash": "cde98d3e98"
+    "hash": "e4f5fc2be3"
    }
   ],
   "L992": [
@@ -10398,7 +10398,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Attention, passengers. Due to heavy fog, all flights are delayed by at least one hour. Please check the departure boards for updates. Free coffee is available at the information desk.",
-    "hash": "25befb0216"
+    "hash": "1f67c36fc4"
    }
   ],
   "L994": [
@@ -10434,7 +10434,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Good evening. Here is the weather. Tonight will be clear and cold, with a low of twenty-eight degrees. Tomorrow will be sunny, with a high of forty-five. Snow is possible on Saturday.",
-    "hash": "1c9f8defd6"
+    "hash": "b8c8acac64"
    }
   ],
   "L1000": [
@@ -10470,7 +10470,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "This is a public service message. Next Saturday is free health check day at the community center. Nurses will check blood pressure and blood sugar from nine to three. No appointment is needed.",
-    "hash": "c99794f48a"
+    "hash": "357ceba398"
    }
   ],
   "L1006": [
@@ -10488,7 +10488,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Passengers, the next station is Central Square. This train will not stop at Elm Street because of construction. Passengers for Elm Street should get off at Central Square and take the shuttle bus.",
-    "hash": "f07e554e8d"
+    "hash": "ff416ab971"
    }
   ],
   "L1008": [
@@ -10605,7 +10605,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Drinking enough water is especially important in hot weather. When you sweat, your body loses water and salt. If you do not replace them, you can become dizzy and weak. Soldiers in the field should drink water regularly, even if they are not thirsty.",
-    "hash": "62cdaa4977"
+    "hash": "72b7393fd3"
    }
   ],
   "L1024": [
@@ -10623,7 +10623,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Internet began as a military research project in the late 1960s. At first, it connected only a few universities and government offices. It became popular with the public in the 1990s, when the World Wide Web made it easy to use.",
-    "hash": "3c6e030ffe"
+    "hash": "51feef024c"
    }
   ],
   "L1026": [
@@ -10641,7 +10641,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Alaska is the largest state in the United States, more than twice the size of Texas. However, it has one of the smallest populations. Much of the state is covered by mountains, forests, and ice.",
-    "hash": "214bf7dee5"
+    "hash": "24ba906189"
    }
   ],
   "L1028": [
@@ -10659,7 +10659,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The human heart beats about one hundred thousand times a day. It pumps blood through the body, carrying oxygen to every organ. Regular exercise and a healthy diet help keep the heart strong.",
-    "hash": "004f3a2e0b"
+    "hash": "d277e08fc6"
    }
   ],
   "L1030": [
@@ -10677,7 +10677,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Many accidents at home happen in the kitchen. To stay safe, turn pot handles toward the back of the stove, keep knives out of children's reach, and never leave cooking food unattended.",
-    "hash": "63606705ac"
+    "hash": "a960d92f39"
    }
   ],
   "L1032": [
@@ -10695,7 +10695,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Moon has no air and no water. Its surface is covered with dust and craters. Twelve astronauts walked on the Moon between 1969 and 1972, during the Apollo missions.",
-    "hash": "837401e237"
+    "hash": "359d75185a"
    }
   ],
   "L1034": [
@@ -10713,7 +10713,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "George Washington was the first president of the United States. Before that, he was the commander of the army during the War of Independence. The capital city, Washington, D.C., is named after him.",
-    "hash": "73e38d2f4a"
+    "hash": "cf8851d152"
    }
   ],
   "L1036": [
@@ -10731,7 +10731,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Smoking damages almost every organ in the body. It is a major cause of heart disease and lung cancer. People who stop smoking, even after many years, quickly improve their health.",
-    "hash": "ce5254b0b0"
+    "hash": "e1b71d3d2d"
    }
   ],
   "L1038": [
@@ -10749,7 +10749,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Thomas Edison is famous for developing the first practical electric light bulb in 1879. He also worked on the phonograph and motion pictures. During his life, he received more than one thousand patents.",
-    "hash": "e9369b8a0b"
+    "hash": "75b383594e"
    }
   ],
   "L1040": [
@@ -10767,7 +10767,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Earthquakes happen when large pieces of the Earth's crust move suddenly. California has many earthquakes because it sits on the edge of two of these pieces. Most earthquakes are small, but some cause great damage.",
-    "hash": "dc90388ead"
+    "hash": "55b4ddd679"
    }
   ],
   "L1046": [
@@ -10812,7 +10812,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Sun is a star. It is about ninety-three million miles from the Earth. Its light takes about eight minutes to reach us. Without the Sun's energy, there would be no life on Earth.",
-    "hash": "192cd7d9fe"
+    "hash": "746477d0f2"
    }
   ],
   "L1052": [
@@ -10830,7 +10830,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Civil War in the United States lasted from 1861 to 1865. It was fought between the northern and southern states. More Americans died in this war than in any other war in the nation's history.",
-    "hash": "86678fe066"
+    "hash": "f05c6ba2b5"
    }
   ],
   "L1054": [
@@ -10866,7 +10866,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The first modern Olympic Games were held in Athens, Greece, in 1896. Today, the Summer and Winter Games are each held every four years, two years apart. Athletes from over two hundred countries take part.",
-    "hash": "b0b6df1fce"
+    "hash": "31be110219"
    }
   ],
   "L1060": [
@@ -10884,7 +10884,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Benjamin Franklin was a writer, scientist, and diplomat. He is famous for his experiments with electricity, including flying a kite in a thunderstorm. He also helped write the Declaration of Independence.",
-    "hash": "79e96b7b32"
+    "hash": "41ee2aebac"
    }
   ],
   "L1063": [
@@ -10893,7 +10893,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Good posture is important when you work at a desk. Keep your feet flat on the floor, your back straight, and the computer screen at eye level. Take a short break every hour to stretch.",
-    "hash": "f5d1d172a9"
+    "hash": "d7f74243c9"
    }
   ],
   "L1064": [
@@ -10911,7 +10911,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Snakes are cold-blooded animals. This means their body temperature changes with the temperature around them. That is why snakes often lie in the sun in the morning to warm up.",
-    "hash": "bc1b4e990d"
+    "hash": "557245322a"
    }
   ],
   "L1067": [
@@ -10920,7 +10920,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Erie Canal opened in 1825 and connected the Great Lakes to the Hudson River and New York City. It made shipping goods much cheaper and helped New York become the country's largest city.",
-    "hash": "48b4f06ab8"
+    "hash": "9944154e90"
    }
   ],
   "L1069": [
@@ -10929,7 +10929,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Dolphins are mammals, not fish. They breathe air through a hole on the top of their heads. They are very intelligent and communicate with each other using clicks and whistles.",
-    "hash": "e02561befe"
+    "hash": "29c667019f"
    }
   ],
   "L1070": [
@@ -10947,7 +10947,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Getting a flu shot every year is the best way to avoid the flu. The flu virus changes each year, so last year's shot may not protect you. Shots are usually given in the fall.",
-    "hash": "eb04856ca2"
+    "hash": "f4dbcbf4c7"
    }
   ],
   "L1072": [
@@ -10965,7 +10965,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Seat belts save thousands of lives every year. In a crash, a seat belt keeps you from being thrown from the vehicle. On base, everyone in a vehicle must wear a seat belt at all times.",
-    "hash": "35d50a2755"
+    "hash": "8a552607c2"
    }
   ],
   "L1075": [
@@ -10974,7 +10974,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The Earth's atmosphere protects us from the Sun's harmful rays and keeps the planet warm. It is made mostly of nitrogen and oxygen. Without it, life on Earth would not be possible.",
-    "hash": "36523dae3a"
+    "hash": "2290c60aff"
    }
   ],
   "L1076": [
@@ -10992,7 +10992,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Before you start the generator, make sure it is outdoors and at least twenty feet from any building. Check the fuel level, then pull the starter cord firmly. Never refuel it while it is running.",
-    "hash": "f67ccccbd0"
+    "hash": "a27c260b57"
    }
   ],
   "L1079": [
@@ -11001,7 +11001,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "To reset your password, go to the login page and click \"Forgot password.\" Enter your work e-mail address, and a link will be sent to you. The link is good for only one hour.",
-    "hash": "1fbf82e329"
+    "hash": "fbf22e08e9"
    }
   ],
   "L1080": [
@@ -11019,7 +11019,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "In case of fire, do not use the elevators. Use the nearest stairway and leave the building. Gather in the parking lot across the street so that we can count everyone.",
-    "hash": "8e55e1615f"
+    "hash": "cfcb9d77ea"
    }
   ],
   "L1082": [
@@ -11046,7 +11046,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Soldiers, during this exercise, stay with your buddy at all times. If you get separated, go to the nearest checkpoint and wait. Do not try to find your unit on your own.",
-    "hash": "2731edca46"
+    "hash": "c7fa7aaca4"
    }
   ],
   "L1088": [
@@ -11073,7 +11073,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Hey, it's Jim. I left the keys to the storage room on your desk. The new supplies are on the second shelf. Please count them before you sign the form. Thanks.",
-    "hash": "a2f550f957"
+    "hash": "780f3ca47a"
    }
   ],
   "L1094": [
@@ -11091,7 +11091,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "To clean your weapon, first make sure it is unloaded. Then take it apart following the manual. Clean each part with the brush and oil provided. Finally, put it back together and check that it works.",
-    "hash": "943012b24b"
+    "hash": "818ec67a34"
    }
   ],
   "L1098": [
@@ -11163,7 +11163,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Hi, this is Greg from the apartment office. We'll be spraying for insects in all units on Thursday morning. Please keep pets in a closed room and stay out of the apartment for two hours.",
-    "hash": "4678292d10"
+    "hash": "9c8ba18421"
    }
   ],
   "L1124": [
@@ -11190,7 +11190,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "When hiking in hot weather, start early in the morning, carry at least two liters of water, and rest in the shade every hour. Turn back if you feel dizzy.",
-    "hash": "e342cc247c"
+    "hash": "8657f7298d"
    }
   ],
   "L1133": [
@@ -11199,7 +11199,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "If your vehicle breaks down on the highway, pull as far off the road as possible. Turn on your hazard lights and stay in the vehicle with your seat belt on until help arrives.",
-    "hash": "4d4117d47a"
+    "hash": "990dd69b85"
    }
   ],
   "L1134": [
@@ -11217,7 +11217,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Hi, this is Paul from the dealership. The car you asked about is still available, and the price has dropped by five hundred dollars. Come by this weekend for a test drive.",
-    "hash": "7e301d6510"
+    "hash": "d28aaaf4ca"
    }
   ],
   "L1138": [
@@ -11406,7 +11406,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "What's the quickest way to the motor pool?",
-    "hash": "f8a915dd62"
+    "hash": "6884cbd05d"
    }
   ],
   "L1171": [
@@ -12162,7 +12162,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Would you like to try on a larger size?",
-    "hash": "a7cdaa1496"
+    "hash": "270172d66b"
    }
   ],
   "L1274": [
@@ -12180,7 +12180,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Do you want to come with us to the game?",
-    "hash": "fd07f3af82"
+    "hash": "6d6a5857da"
    }
   ],
   "L1276": [
@@ -12324,7 +12324,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I can't thank you enough for your help.",
-    "hash": "7567bda808"
+    "hash": "7845547e7f"
    }
   ],
   "L1300": [
@@ -12675,7 +12675,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Do you think it will rain this afternoon?",
-    "hash": "6315c9981b"
+    "hash": "00cf4712cd"
    }
   ],
   "L1351": [
@@ -12900,7 +12900,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Didn't the sergeant say to meet at the gym?",
-    "hash": "6ea6e380ca"
+    "hash": "433055d972"
    }
   ],
   "L1378": [
@@ -13530,7 +13530,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Where do we meet for the road march?",
-    "hash": "1bb6455332"
+    "hash": "2fe5a1d85e"
    }
   ],
   "L1466": [
@@ -13701,7 +13701,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "What do I do with this broken chair?",
-    "hash": "e48090cc28"
+    "hash": "89f50b41d9"
    }
   ],
   "L1491": [
@@ -13728,7 +13728,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Where did you leave the keys to the van?",
-    "hash": "ddb965afe2"
+    "hash": "2b62d5c7fe"
    }
   ],
   "L1495": [
@@ -14061,7 +14061,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Who lives in the house next to yours?",
-    "hash": "10856d6516"
+    "hash": "71418d86af"
    }
   ],
   "L1540": [
@@ -14448,7 +14448,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "What do you do in your free time?",
-    "hash": "85e252e1f4"
+    "hash": "d69b894f28"
    }
   ],
   "L1598": [
@@ -14556,7 +14556,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Where would you like to go for dinner?",
-    "hash": "44ed9e404a"
+    "hash": "84bcce66a4"
    }
   ],
   "L1613": [
@@ -17445,7 +17445,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The gas station is about a mile down this road, just past the bridge.",
-    "hash": "f8f7fa9890"
+    "hash": "496177b36c"
    }
   ],
   "L1980": [
@@ -19164,7 +19164,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "The hotel near the beach won't break the bank, and it's only a short walk from the train station.",
-    "hash": "d2b4c0c80a"
+    "hash": "55d783882b"
    }
   ],
   "L2201": [
@@ -31562,7 +31562,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "When was your last one?",
-    "hash": "178ecfb9ee"
+    "hash": "fcf7a1c6bb"
    },
    {
     "file": "L3563-3.mp3",
@@ -31775,7 +31775,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Only with the red lens, and keep it under your poncho. We don't want to give away our position.",
-    "hash": "eb68cfb942"
+    "hash": "4446914f9e"
    }
   ],
   "L3576": [
@@ -32102,7 +32102,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "By how much?",
-    "hash": "519af73805"
+    "hash": "0428175253"
    },
    {
     "file": "L3595-3.mp3",
@@ -32173,7 +32173,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I walked right past my second point in the dark. If I hadn't counted my paces, I'd still be looking for it.",
-    "hash": "2a79c07a30"
+    "hash": "06f725ebec"
    }
   ],
   "L3600": [
@@ -32525,7 +32525,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I wish I could, but I'm on charge of quarters until midnight. Save me a copy of your notes, though.",
-    "hash": "72b598ef9b"
+    "hash": "ef60d826c8"
    }
   ],
   "L3622": [
@@ -32621,7 +32621,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Monday's a federal holiday, so it's closed unless you get the commander's approval ahead of time. I'd put in the request today.",
-    "hash": "bec9b6feb9"
+    "hash": "36f85b88b0"
    }
   ],
   "L3628": [
@@ -32717,7 +32717,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Somebody probably got tired of using the main entrance. Secure it, write down the time, and check it again next round.",
-    "hash": "280c4d5a7e"
+    "hash": "101934eba2"
    }
   ],
   "L3634": [
@@ -33485,7 +33485,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "He does. Bring his birth certificate, and you'll both need to come in, since you have to sign for him.",
-    "hash": "8fbe79b2e7"
+    "hash": "bf89ffad41"
    }
   ],
   "L3682": [
@@ -34349,7 +34349,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Your mailbox is probably full again. Delete some of those old attachments, and it should start working.",
-    "hash": "16bee17512"
+    "hash": "8ec53fe77c"
    }
   ],
   "L3736": [
@@ -34957,7 +34957,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Last time it took over an hour. I'd grab a sandwich if I were you.",
-    "hash": "7f0a7bf9e7"
+    "hash": "03a82103b3"
    }
   ],
   "L3774": [
@@ -35021,7 +35021,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not when you're on official orders. The government rate already covers damage, so you'd be paying twice.",
-    "hash": "93b3234e74"
+    "hash": "2d8481cbf2"
    }
   ],
   "L3778": [
@@ -36141,7 +36141,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I beat my old time by almost a minute, but my push-ups were way down. I must have pulled something in my shoulder.",
-    "hash": "cd522ccd22"
+    "hash": "7d13cee545"
    }
   ],
   "L3848": [
@@ -36237,7 +36237,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Let me check. It looks like we're waiting on your doctor to approve the dose. Could you come back after lunch?",
-    "hash": "0e5bcb08f9"
+    "hash": "93aee26ad8"
    }
   ],
   "L3854": [
@@ -37133,7 +37133,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Seven fifteen. I know it's early, but by noon the course will be like an oven, and it fills up fast anyway.",
-    "hash": "9da4e07601"
+    "hash": "0bfea749f9"
    }
   ],
   "L3910": [
@@ -37165,7 +37165,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Every year. The commander and the first sergeant even dress up in their best uniforms to do it.",
-    "hash": "a51ecd532a"
+    "hash": "13b37b073b"
    }
   ],
   "L3912": [
@@ -37357,7 +37357,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Sure, as long as we pack the cold-weather sleeping bags and a few extra layers. A little frost never hurt anyone.",
-    "hash": "f3b60f9c08"
+    "hash": "5c1c7ebaa0"
    }
   ],
   "L3924": [
@@ -37652,7 +37652,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I was planning to, but have you looked outside? Those clouds are getting darker by the minute.",
-    "hash": "0d66cea41e"
+    "hash": "7232ed6082"
    }
   ],
   "L3942": [
@@ -38900,7 +38900,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "That happens. Call the card company and dispute the second charge. They'll usually take it off while they look into it.",
-    "hash": "0501d82bba"
+    "hash": "1512027f0d"
    }
   ],
   "L4020": [
@@ -39028,7 +39028,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "It drives me crazy too. But he's been working double shifts since his wife had surgery, so I just roll them in for him.",
-    "hash": "dbabe11231"
+    "hash": "210730164a"
    }
   ],
   "L4028": [
@@ -39124,7 +39124,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Did it include shipping? Because by the time I paid that, it would have cost me more.",
-    "hash": "1d86fd5779"
+    "hash": "65c4f075f6"
    }
   ],
   "L4034": [
@@ -39284,7 +39284,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not with class starting in five minutes. That thing takes forever. Wait until lunch.",
-    "hash": "5b906b673f"
+    "hash": "008c9b604a"
    }
   ],
   "L4044": [
@@ -39675,7 +39675,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Oops. It's still on my desk under a pile of mail. I'll drop it in the mailbox on my way to work.",
-    "hash": "9b9030af6b"
+    "hash": "5554d90a92"
    }
   ],
   "L4068": [
@@ -40219,7 +40219,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "It was in the group email yesterday. You must not be on the list. That's why you're out of the loop.",
-    "hash": "65ecd376ff"
+    "hash": "2b3215c345"
    }
   ],
   "L4102": [
@@ -40830,7 +40830,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not yet. The first sergeant has been out sick since Tuesday. I'll ask the sergeant major to approve it this afternoon.",
-    "hash": "6dc277f2c3"
+    "hash": "eb8e1fe7a6"
    },
    {
     "file": "L4137-3.mp3",
@@ -40968,7 +40968,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Talk to the instructor anyway. People often drop out at the last minute, and she keeps a waiting list.",
-    "hash": "173ae8aa74"
+    "hash": "618fcdf0dd"
    },
    {
     "file": "L4143-3.mp3",
@@ -41060,7 +41060,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Twelve, but four have licenses expiring before then. To renew, they need the driver's course at the motor pool. It's two weeks, starting Monday.",
-    "hash": "49fb911071"
+    "hash": "18023d93d1"
    },
    {
     "file": "L4147-3.mp3",
@@ -41842,7 +41842,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Then it was probably deactivated because you hadn't used it in months. Call the number on the back.",
-    "hash": "35ff286246"
+    "hash": "92738e6201"
    },
    {
     "file": "L4181-3.mp3",
@@ -42486,7 +42486,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "No, they're government property. List the serial numbers, and the property office will schedule a pickup in a couple of weeks.",
-    "hash": "4c2c789a79"
+    "hash": "d43df77ddd"
    },
    {
     "file": "L4209-3.mp3",
@@ -43335,7 +43335,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Then the longer one makes more sense.",
-    "hash": "b81a9c31cd"
+    "hash": "da824fad5c"
    }
   ],
   "L4246": [
@@ -43972,7 +43972,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "It helps a lot, but no weights yet. The therapist says another month of stretching, or I could end up back where I started.",
-    "hash": "e09b25a7e7"
+    "hash": "be44e133ba"
    },
    {
     "file": "L4273-3.mp3",
@@ -44478,7 +44478,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "I'm fine. Someone backed into my bumper at the grocery store. She gave me her number and insurance, and admitted it was her fault.",
-    "hash": "cd5e2cb4f2"
+    "hash": "26d960787b"
    },
    {
     "file": "L4295-3.mp3",
@@ -44708,7 +44708,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Good for you. The club's private lessons are expensive, but the city course has cheap group lessons on Saturday mornings.",
-    "hash": "138790840f"
+    "hash": "bb9e2a256f"
    },
    {
     "file": "L4305-3.mp3",
@@ -44800,7 +44800,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Let's try the urgent care clinic. On a Saturday the emergency room could mean a four-hour wait, and our insurance charges more there.",
-    "hash": "e8f9d92b30"
+    "hash": "7f29bd6696"
    },
    {
     "file": "L4309-3.mp3",
@@ -44846,7 +44846,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Don't look at me. I know nothing about soccer. I've only ever played baseball.",
-    "hash": "d64193e6d2"
+    "hash": "48b61eaf65"
    },
    {
     "file": "L4311-3.mp3",
@@ -45076,7 +45076,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "You can retake the placement test once. My roommate did practice tests online for two weeks and jumped a whole level.",
-    "hash": "f7ae799cdb"
+    "hash": "b7ca738a1e"
    },
    {
     "file": "L4321-3.mp3",
@@ -47773,7 +47773,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Oh no, I forgot all about it.",
-    "hash": "2b3758139b"
+    "hash": "72d3d13bf0"
    },
    {
     "file": "L4809-3.mp3",
@@ -48911,7 +48911,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "At two a.m. Someone burned popcorn, and we all stood in the parking lot. Starting tonight, microwaves are only allowed in the day room.",
-    "hash": "855b081a49"
+    "hash": "767c65866f"
    },
    {
     "file": "L5007-3.mp3",
@@ -49003,7 +49003,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not officially, but gusts are over twenty knots. The jumpmaster makes the final call at eighteen hundred. If not, we'll try Saturday morning.",
-    "hash": "a4c8e5dbec"
+    "hash": "2de1beaba5"
    },
    {
     "file": "L5011-3.mp3",
@@ -49739,7 +49739,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not yet. He keeps saying next payday. I don't want to ruin a ten-year friendship over money, but I won't lend him anything again.",
-    "hash": "6c9339eff5"
+    "hash": "999fc860ed"
    },
    {
     "file": "L5043-3.mp3",
@@ -51710,7 +51710,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "We've only been on the road for twenty minutes. Are you bored already, Private?",
-    "hash": "aa93b26df6"
+    "hash": "afabe6d2e6"
    }
   ],
   "L6648": [
@@ -52729,7 +52729,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Sorry, Mom. My friend Kevin borrowed them for our beach trip, and he dropped them in the ocean.",
-    "hash": "43813b33c7"
+    "hash": "778cb98c81"
    },
    {
     "file": "L7209-3.mp3",
@@ -52786,7 +52786,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Is Lieutenant Okafor still in her office? I need her signature on this leave request.",
-    "hash": "4b470b79c0"
+    "hash": "1a7ee68e42"
    },
    {
     "file": "L7403-2.mp3",
@@ -54971,7 +54971,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "He yelled at the game all weekend and lost his voice.",
-    "hash": "4301a7dcbb"
+    "hash": "a9bf315236"
    }
   ],
   "L6464": [
@@ -58053,7 +58053,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Airman Hale is a conscientious clerk: he double-checks every report and never leaves a task half finished.",
-    "hash": "70d6310e49"
+    "hash": "8142f54b9e"
    }
   ],
   "L7108": [
@@ -58386,7 +58386,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Not really. Sunday through Thursday it closes at nine, but on Fridays the last show ends at midnight, and on Saturdays at eleven.",
-    "hash": "2fe7b54fd0"
+    "hash": "523eef2fdc"
    },
    {
     "file": "L7215-3.mp3",
@@ -59741,7 +59741,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Do you feel like going bowling tonight?",
-    "hash": "84aa531793"
+    "hash": "e06df1dd9b"
    },
    {
     "file": "L7301-2.mp3",
@@ -59988,7 +59988,7 @@
     "role": "M",
     "voice": "st_M1",
     "text": "Which one is your brother?",
-    "hash": "08e9039855"
+    "hash": "b14d1bf625"
    },
    {
     "file": "L7323-2.mp3",
