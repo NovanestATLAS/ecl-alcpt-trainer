@@ -2,9 +2,8 @@
 # run on GitHub's own machines: no paid API, no key, no billing).
 # Runs when the listening questions or the generator change, or by hand
 # (Actions > Listening audio > Run workflow). Only missing or changed lines
-# are recorded, in 8 parallel batches; the MP3 files and the manifest are
-# committed back. Man: am_michael (L01-L155), am_liam (L156 and after);
-# woman: af_heart.
+# are recorded, in 16 parallel batches; the MP3 files and the manifest are
+# committed back. Men: am_michael and am_fenrir; woman: af_heart.
 name: Listening audio
 
 on:
@@ -45,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,8 +63,8 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: kokoro-82m-v1
-      - name: Record batch ${{ matrix.shard }} of 8
-        run: python3 tools/listening-audio/generate.py --all --shard ${{ matrix.shard }} --shards 8 --out new
+      - name: Record batch ${{ matrix.shard }} of 16
+        run: python3 tools/listening-audio/generate.py --all --shard ${{ matrix.shard }} --shards 16 --out new
       - uses: actions/upload-artifact@v4
         with:
           name: listening-${{ matrix.shard }}
@@ -92,6 +91,6 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Listening audio: Kokoro recordings (am_michael, am_liam / af_heart)"
+          git commit -q -m "Listening audio: Kokoro recordings (am_michael, am_fenrir / af_heart)"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done
           exit 1
