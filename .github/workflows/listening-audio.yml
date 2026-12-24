@@ -53,7 +53,9 @@ jobs:
       - name: Install Kokoro (CPU)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          # torch is pinned too: newer versions dropped torch.jit.script, which
+          # Kokoro's text module needs.
+          pip install -q "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
           # spaCy's helper libraries released on Oct 24, 2026 (preshed 3.0.14 and
           # others) crash spaCy 3.8 when it loads ("Python int too large to
           # convert to C ssize_t"): keep the versions that worked before.
@@ -74,7 +76,9 @@ jobs:
 
   commit:
     needs: [count, generate]
-    if: always() && needs.count.result == 'success' && needs.count.outputs.missing != '0'
+    # every batch must succeed: a failed one would leave a manifest without its
+    # recordings ("Re-run failed jobs" finishes the work, then this runs)
+    if: needs.count.outputs.missing != '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
