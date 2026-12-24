@@ -7,7 +7,10 @@ itself: no paid API, no API key, no billing. Voices (owner's choice, December 20
   . the woman: af_heart
 Each voice has its own speed (SPEEDS), so that all three speak at about 160 words
 a minute. At speed 1.0 they ran at 200 to 230, too fast for learners. The voice
-is recorded slowly; the finished sound is never stretched.
+is recorded slowly; the finished sound is never stretched. Every line is measured
+after it is recorded: above PACE_MAX characters a second it is recorded again,
+slower. Long talks are read a few sentences at a time (long texts make the voices
+rush). paced.txt lists the older lines that had to be recorded again this way.
 
 Collects every listening line of the website:
   . practice/js/listening-data.js  (Listening practice, ECL and ALCPT timed exams)
@@ -42,6 +45,9 @@ MODEL = 'hexgrad/Kokoro-82M'
 MEN = ('am_fenrir', 'am_michael')   # even question numbers, odd question numbers
 WOMAN = 'af_heart'
 SPEEDS = {'am_michael': 0.88, 'am_fenrir': 0.80, 'af_heart': 0.78}   # about 160 words a minute
+PACE_MAX, PACE_AIM, SPEED_MIN = 15.8, 15.0, 0.58    # characters a second, pauses included
+LONG = 250                      # characters: longer lines are read in parts
+PACED = os.path.join(ROOT, 'tools', 'listening-audio', 'paced.txt')
 VOICES = {'M': MEN[1], 'M2': MEN[0], 'W': WOMAN}
 SR = 24000                      # Kokoro's own sample rate
 BITRATE = '48k'                 # mono MP3: clear speech, about 6 KB a second
@@ -70,6 +76,19 @@ def spoken(text):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+def in_parts(text):
+    """Long talks: groups of whole sentences, about 150 characters each."""
+    if len(text) <= LONG:
+        return [text]
+    out = []
+    for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"])', text):
+        if out and (len(out[-1]) + len(x) < 150 or re.search(r'\b(?:Mr|Mrs|Ms|Dr|St|Sgt|Lt|Capt|Col|Gen|Maj)\.$', out[-1])):
+            out[-1] += ' ' + x
+        else:
+            out.append(x)
+    return out
+
+
 def voice_of(qid, role):
     if role == 'W':
         return WOMAN
@@ -95,19 +114,21 @@ def text_mark(text):
             return out
 
 
-def line_hash(voice, text):
-    return hashlib.sha1(('kokoro|%s|%s|%s' % (voice, SPEEDS[voice], text)).encode('utf-8')).hexdigest()[:10]
+def line_hash(voice, text, paced=False):
+    return hashlib.sha1(('kokoro|%s|%s|%s%s' % (voice, SPEEDS[voice], text, '|paced' if paced else '')).encode('utf-8')).hexdigest()[:10]
 
 
 def plan(items):
     """Every line of every question: {id: [{file, role, voice, text, hash}]}"""
+    paced = {x.strip() + '.mp3' for x in open(PACED, encoding='utf-8') if x.strip() and x[0] != '#'}
     out = {}
     for it in items:
         lines = []
         for n, (role, text) in enumerate(it['L'], 1):
             r = 'W' if role == 'W' else 'M'
             v = voice_of(it['id'], r)
-            lines.append({'file': '%s-%d.mp3' % (it['id'], n), 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text)})
+            f = '%s-%d.mp3' % (it['id'], n)
+            lines.append({'file': f, 'role': r, 'voice': v, 'text': text, 'hash': line_hash(v, text, f in paced)})
         out[it['id']] = lines
     return out
 
@@ -170,12 +191,32 @@ class Kokoro:
         self.np, self.sf = np, sf
         self.pipe = KPipeline(lang_code='a', repo_id=MODEL)          # 'a' = American English
 
-    def mp3(self, voice, text, dest):
-        parts = [r.audio for r in self.pipe(spoken(text), voice=voice, speed=SPEEDS[voice], split_pattern=r'\n+') if r.audio is not None]
-        if not parts:
+    def say(self, voice, text, speed):
+        """One line without silence at its ends, parts joined with a short pause."""
+        np, out = self.np, []
+        for part in in_parts(spoken(text)):
+            for r in self.pipe(part, voice=voice, speed=speed, split_pattern=r'\n+'):
+                if r.audio is None:
+                    continue
+                x = r.audio.cpu().numpy().astype('float32')
+                loud = np.where(np.abs(x) > 0.01)[0]
+                if len(loud):
+                    out += [x[max(0, loud[0] - SR // 25):loud[-1] + SR // 10], np.zeros(int(SR * 0.3), dtype='float32')]
+        if not out:
             sys.exit('Kokoro produced no audio for: ' + text)
-        pause = self.np.zeros(int(SR * 0.12), dtype='float32')     # a breath between long sentences
-        audio = self.np.concatenate([x for p in parts for x in (p.cpu().numpy().astype('float32'), pause)][:-1])
+        return np.concatenate(out[:-1])
+
+    def mp3(self, voice, text, dest):
+        speed = SPEEDS[voice]
+        audio = self.say(voice, text, speed)
+        for _ in range(3):                                          # the pace check
+            pace = len(text) / (len(audio) / SR)
+            if pace <= PACE_MAX or speed <= SPEED_MIN:
+                break
+            speed = max(SPEED_MIN, speed * PACE_AIM / pace)
+            audio = self.say(voice, text, speed)
+        quiet = self.np.zeros(SR // 5, dtype='float32')
+        audio = self.np.concatenate([quiet, audio, quiet])
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as w:
             self.sf.write(w.name, audio, SR)
         try:
